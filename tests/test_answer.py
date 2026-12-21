@@ -150,6 +150,7 @@ def test_reported_match_prefers_the_passage_period(tmp_path):
     fig = find_figures("13.0%")[0]
     assert FactIndex(tmp_path).match(fig, ["BMO"], {"2026-10-31"}).end == "2026-10-31"
     assert FactIndex(tmp_path).match(fig, ["BMO"], {"2023-10-31"}).end == "2023-10-31"
+    assert FactIndex(tmp_path).match(fig, ["BMO"], {"2020-10-31"}) is None  # can't have come from there
 
 
 def test_missing_unit_is_flagged(facts):
@@ -178,3 +179,9 @@ def test_cited_but_wrong_figure_is_caught(facts):
     a = Assistant(FakeRetriever(hits), FakeLLM("Net income was $2,810 million [1]."), facts).ask(
         "What was BMO's net income in fiscal 2025?")
     assert a.warnings == ["Doesn't match the net income the bank reported: $8,725 million"]
+
+
+def test_figures_given_before_declining_are_still_checked(facts):
+    a = ask(f"Net income was $9,999 million [1]. The total is not stated. {NO_ANSWER}", facts)
+    assert a.answered and "Not found in the cited passage: $9,999 million" in a.warnings
+    assert not ask(f"The passages cover other topics. {NO_ANSWER}", facts).answered

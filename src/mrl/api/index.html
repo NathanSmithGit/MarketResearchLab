@@ -59,7 +59,7 @@ $("form").addEventListener("submit", async event => {
     section("Figure checks", a.checks.map(c => {
       const li = el("li"); li.append(el("strong", c.text + " "),
         el("span", c.in_cited_passage ? "in the cited passage" : "not in the cited passage", c.in_cited_passage ? "ok" : "bad"));
-      if (c.reported_as) li.append(el("div", "Matches reported figure: " + c.reported_as, "meta"));
+      if (c.reported_as) li.append(el("div", "Same value reported as: " + c.reported_as, "meta"));
       return li; }));
     section("Sources", a.sources.filter(s => s.cited || !a.answered).map(s => {
       const li = el("li"), d = el("details"), link = el("a", "Open filing");

@@ -59,7 +59,9 @@ class Answer:
 
     @property
     def answered(self) -> bool:
-        return NO_ANSWER not in self.text
+        """False for a refusal. Giving figures and then declining still counts as an
+        answer, so that those figures get checked."""
+        return NO_ANSWER not in self.text or bool(find_figures(self.text.replace(NO_ANSWER, "")))
 
 
 class Assistant:

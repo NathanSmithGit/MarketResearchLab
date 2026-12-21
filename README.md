@@ -13,11 +13,55 @@ is checked against the figures the bank reported in XBRL.
 | Ingest XBRL financial facts (IFRS and US GAAP) as ground truth | ✅ done |
 | Parse filings into sections and chunk them, keeping tables whole | ✅ done |
 | Read figures from filings' inline XBRL (fills the SEC API's lag) | ✅ done |
-| Embeddings + Qdrant vector store | ⏳ next |
-| Retrieval-augmented answers with citations (Ollama, swappable provider) | planned |
-| Evaluation: retrieval recall/MRR, numeric hallucination rate vs XBRL | planned |
+| Embeddings + Qdrant vector store | ✅ done |
+| Retrieval-augmented answers with citations (Ollama, swappable provider) | ✅ done |
+| Evaluation: retrieval, answer accuracy, figures checked against XBRL | ✅ done |
+| FastAPI service, Docker Compose, GitHub Actions CI | ✅ done |
 | Quant study: earnings-report tone vs post-earnings returns (event study) | planned |
-| FastAPI service, Docker Compose, GitHub Actions CI | planned |
+
+## Results
+
+Scored on 128 held-out questions about nine banks: 113 on yearly figures (generated from
+the banks' XBRL data), 8 on topics and 7 that the filings can't answer. The search settings
+and the prompt were tuned on a separate set of 76. The model is Qwen3 4B, running locally
+on a 6 GB GPU at about 3 seconds per question.
+
+**Retrieval**: how often a passage holding the answer is among the top results
+(121 answerable questions).
+
+| Search | Top 1 | Top 3 | Top 5 | Top 8 | MRR |
+|---|---|---|---|---|---|
+| Meaning only, all filings | 30.6% | 47.1% | 63.6% | 69.4% | 0.417 |
+| Meaning only, scoped to the bank and period | 38.8% | 63.6% | 75.2% | 79.3% | 0.528 |
+| Keywords only, scoped | 37.2% | 66.1% | 76.0% | 86.8% | 0.528 |
+| **Combined (default)** | **66.1%** | **86.8%** | **95.0%** | **97.5%** | **0.774** |
+
+**Answers**
+
+| Measure | Result |
+|---|---|
+| Yearly figures: correct / wrong / declined | 86.7% / 11.5% / 1.8% |
+| Topic answers citing a passage on the topic | 7 of 8 |
+| Unanswerable questions declined | 7 of 7 |
+| Stated figures missing from the passage they cite | 0.7% (1 of 145) |
+| Wrong yearly figures that carried a warning | 13 of 13 |
+| Correct yearly figures that carried a warning | 0 of 98 |
+
+What these numbers do and don't show:
+
+- Invented figures are rare. The usual mistake is a real figure from the right filing that
+  answers a different question, such as one segment's revenue.
+- Seven of the 13 wrong figures are definition mix-ups. Five (Citigroup and Wells Fargo) are
+  the bank's own total including minority interests, where the scoring expects the total
+  without them. Two (TD) are net income available to common shareholders. They are still
+  counted as wrong.
+- The warnings look strong partly because they use the same XBRL data as the scoring. They
+  catch wrong whole-bank yearly metrics. For segment, quarterly or adjusted figures, only
+  the check against the cited passage applies.
+- The topic and unanswerable sets are small, and "on the topic" doesn't mean every
+  sentence was verified.
+
+Every graded answer is in [eval/results](eval/results).
 
 ## Setup
 
@@ -32,6 +76,22 @@ copy .env.example .env   # then put your name and email in SEC_USER_AGENT
 The SEC requires automated requests to include a contact name and email, and refuses
 requests without them (HTTP 403). The client also keeps under the SEC's limit of
 10 requests per second.
+
+Answers come from a language model running locally in [Ollama](https://ollama.com):
+
+```powershell
+ollama pull qwen3:4b-instruct
+```
+
+To use an OpenAI-compatible API instead, set `MRL_LLM_PROVIDER`, `MRL_LLM_URL`,
+`MRL_LLM_MODEL` and `MRL_LLM_API_KEY` (see `.env.example`).
+
+Optional, on Windows with a GPU: embedding is several times faster through DirectML.
+
+```powershell
+.venv\Scripts\python -m pip uninstall -y onnxruntime
+.venv\Scripts\python -m pip install onnxruntime-directml
+```
 
 ## Usage
 
@@ -51,7 +111,24 @@ requests without them (HTTP 403). The client also keeps under the SEC's limit of
 # Save reported financial figures to data/processed/facts/<TICKER>.csv
 # (the SEC's company-facts API plus the figures read by `mrl parse`)
 .venv\Scripts\mrl facts --tickers BMO RY TD BNS CM
+
+# Embed the parsed filings and store them in Qdrant
+.venv\Scripts\mrl index
+
+# Show matching passages, or get a cited answer
+.venv\Scripts\mrl search "How does BMO manage cyber risk?"
+.venv\Scripts\mrl ask "What was BMO's net income in fiscal 2025?"
+
+# Web page at http://localhost:8000, API docs at http://localhost:8000/docs
+.venv\Scripts\mrl serve
+
+# Score the system on the held-out questions
+.venv\Scripts\mrl eval retrieval --split test
+.venv\Scripts\mrl eval answers --split test
 ```
+
+The built-in Qdrant database allows one `mrl` process at a time, so stop
+`mrl serve` before running `mrl ask`, or run a Qdrant server and set `QDRANT_URL`.
 
 Downloaded data goes under `data/`, which is not committed.
 
@@ -68,7 +145,7 @@ Chunks never cross a heading, so each one carries its section path
 (e.g. `Management's Discussion and Analysis > Financial Highlights`) and the URL
 of the exact document it came from. Text is packed to about 300 words with a
 short overlap; tables are separate chunks, and large ones are split by rows with
-their header rows repeated.
+their header rows and current sub-heading repeated.
 
 The SEC's company-facts API lags new filings by months. `mrl parse` reads the
 same figures straight from each filing's inline XBRL. On BMO's fiscal 2026
@@ -76,10 +153,39 @@ annual report, 194 of the 197 figures available from both sources matched
 exactly. Of the other 3, two are prior-year figures BMO restated and one is a
 line item the SEC data holds under two different values; all versions are kept.
 
+## How answers work
+
+1. **Scope.** The question is read for banks and periods ("BMO", "Q3 2026"), and only
+   those filings are searched.
+2. **Retrieve.** Passages are ranked by meaning (`bge-small-en-v1.5` vectors in Qdrant),
+   by topic words (BM25 computed within those filings) and by exact phrases, with a
+   preference for consolidated statements over single-segment tables. Reciprocal rank
+   fusion combines the rankings.
+3. **Answer.** The model sees only the top passages and must cite one for every
+   statement, or say it can't answer.
+4. **Check.** Each figure in the answer is looked up in the passage it cites and in the
+   bank's XBRL figures. The answer carries a warning if a figure isn't in its passage, a
+   unit is missing, or a plain question about a whole-bank yearly metric (such as net
+   income or total assets) got a figure that differs from the one the bank reported.
+
+## Docker
+
+```powershell
+docker compose up -d --build
+docker compose exec ollama ollama pull qwen3:4b-instruct
+docker compose run --rm api mrl index
+docker compose restart api
+```
+
+This runs the web service, a Qdrant server and Ollama. It reads the filings already
+parsed into `data/`, so run `mrl download`, `parse` and `facts` first. The service has no
+login and listens only on this computer.
+
 ## Tests
 
 ```powershell
 .venv\Scripts\python -m pytest
 ```
 
-Tests mock the SEC, so they run offline.
+Tests replace the SEC, the embedding model and the language model with stand-ins, so they
+run offline. CI runs them with `ruff`, then builds the Docker image and checks that it starts.

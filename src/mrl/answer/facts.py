@@ -50,7 +50,9 @@ class FactIndex:
     def match(self, fig: Figure, tickers: list[str], periods: Collection[str] = ()) -> Fact | None:
         """A reported figure equal to this one at the precision it was written.
 
-        If several match, prefers those for the given period end dates.
+        `periods` are the period end dates of the filings the figure came from. Only
+        facts those filings could show (up to two comparative years back) count, since
+        an equal figure from a decade earlier is a coincidence.
 
         Needs three significant digits: with thousands of facts per bank, "11%"
         would match something by chance.
@@ -61,13 +63,17 @@ class FactIndex:
         # Ratios are stored as fractions: 13.0% is 0.130.
         k = 0.01 if fig.unit == "%" else 1.0
         low, high = (fig.value - fig.tolerance) * k, (fig.value + fig.tolerance) * k
+        window = [(f"{int(p[:4]) - 2}{p[4:]}", p) for p in periods]
         for t in tickers:
             values, facts = self._load(t)
             i, j = bisect_left(values, low), bisect_right(values, high)
             same_kind = [f for f in facts[i:j] if fig.unit not in ("%", "money")
                          or (f.unit == "pure") == (fig.unit == "%")]
+            if window:
+                same_kind = [f for f in same_kind if any(a <= f.end <= b for a, b in window)]
             if same_kind:
-                return min(same_kind, key=lambda f: (f.end not in periods, abs(abs(f.value) - fig.value * k), -int(f.end[:4])))
+                return min(same_kind, key=lambda f: (
+                    f.end not in periods, abs(abs(f.value) - fig.value * k), -int(f.end[:4])))
         return None
 
     def metric(self, ticker: str, metric: str, year: int) -> list[float]:
