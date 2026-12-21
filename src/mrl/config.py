@@ -25,6 +25,14 @@ class Settings(BaseSettings):
     def facts_dir(self) -> Path:
         return self.data_dir / "processed" / "facts"
 
+    @property
+    def inline_facts_dir(self) -> Path:
+        return self.facts_dir / "inline"
+
+    @property
+    def chunks_dir(self) -> Path:
+        return self.data_dir / "processed" / "chunks"
+
 
 @lru_cache
 def get_settings() -> Settings:
