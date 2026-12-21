@@ -1,6 +1,6 @@
 # First run:
 #   docker compose up -d --build
-#   docker compose exec ollama ollama pull qwen3:4b
+#   docker compose exec ollama ollama pull qwen3:4b-instruct
 #   docker compose run --rm api mrl index      (needs filings parsed into ./data)
 #   docker compose restart api
 # Then open http://localhost:8000
@@ -21,7 +21,7 @@ services:
     environment:
       QDRANT_URL: http://qdrant:6333
       MRL_LLM_URL: http://ollama:11434
-      MRL_LLM_MODEL: ${MRL_LLM_MODEL:-qwen3:4b}
+      MRL_LLM_MODEL: ${MRL_LLM_MODEL:-qwen3:4b-instruct}
     volumes: ["./data:/app/data"]
     ports: ["127.0.0.1:8000:8000"]
     restart: unless-stopped  # waits out Qdrant's start-up

@@ -3,11 +3,31 @@
 from __future__ import annotations
 
 from bisect import bisect_left, bisect_right
+from collections.abc import Collection
 from dataclasses import dataclass, field
 from pathlib import Path
 
 from mrl.answer.numbers import Figure
 from mrl.ingest.xbrl import Fact, read_csv
+from mrl.search.lexical import topic_runs
+from mrl.search.query import read_scope
+
+CANADIAN = ("BMO", "RY", "TD", "BNS", "CM")  # fiscal years end October 31, not December 31
+
+# metric -> (XBRL line items for IFRS and US GAAP, words a passage about it contains)
+METRICS = {
+    "net income": (("ProfitLoss", "NetIncomeLoss"), "net income"),
+    "total revenue": (("Revenue", "Revenues", "RevenuesNetOfInterestExpense"), "revenue"),
+    "total assets": (("Assets",), "total assets"),
+    "diluted earnings per share": (("DilutedEarningsLossPerShare", "EarningsPerShareDiluted"), "diluted"),
+    "net interest income": (("InterestRevenueExpense", "InterestIncomeExpenseNet"), "net interest income"),
+    "total equity": (("Equity", "StockholdersEquity"), "equity"),
+    "income tax expense": (("IncomeTaxExpenseContinuingOperations", "IncomeTaxExpenseBenefit"), "income tax"),
+    "goodwill": (("Goodwill",), "goodwill"),
+}
+SYNONYMS = {"revenue": "total revenue", "profit": "net income", "assets": "total assets",
+            "diluted eps": "diluted earnings per share", "equity": "total equity",
+            "income taxes": "income tax expense"}
 
 
 @dataclass
@@ -27,8 +47,10 @@ class FactIndex:
             self._cache[ticker] = ([abs(f.value) for f in facts], facts)
         return self._cache[ticker]
 
-    def match(self, fig: Figure, tickers: list[str]) -> Fact | None:
+    def match(self, fig: Figure, tickers: list[str], periods: Collection[str] = ()) -> Fact | None:
         """A reported figure equal to this one at the precision it was written.
+
+        If several match, prefers those for the given period end dates.
 
         Needs three significant digits: with thousands of facts per bank, "11%"
         would match something by chance.
@@ -45,5 +67,27 @@ class FactIndex:
             same_kind = [f for f in facts[i:j] if fig.unit not in ("%", "money")
                          or (f.unit == "pure") == (fig.unit == "%")]
             if same_kind:
-                return min(same_kind, key=lambda f: (abs(abs(f.value) - fig.value * k), -int(f.end[:4])))
+                return min(same_kind, key=lambda f: (f.end not in periods, abs(abs(f.value) - fig.value * k), -int(f.end[:4])))
         return None
+
+    def metric(self, ticker: str, metric: str, year: int) -> list[float]:
+        """The full-year figure(s) a bank reported; more than one if it was restated."""
+        start, end = (f"{year - 1}-11-01", f"{year}-10-31") if ticker in CANADIAN else \
+            (f"{year}-01-01", f"{year}-12-31")
+        concepts = METRICS[metric][0]
+        return sorted({f.value for f in self.facts(ticker) if f.concept in concepts and f.end == end
+                       and f.start in ("", start) and f.unit.split("/")[0] in ("CAD", "USD")})
+
+    def expected(self, question: str) -> tuple[str, list[float]] | None:
+        """For a plain question about one whole-bank yearly metric, what was reported.
+
+        Returns None for anything more specific ("U.S. Banking net income", "adjusted
+        net income", quarters, comparisons), where this lookup would be the wrong answer.
+        """
+        scope = read_scope(question)
+        topic = " | ".join(" ".join(r) for r in topic_runs(question))
+        metric = SYNONYMS.get(topic, topic)
+        if metric not in METRICS or len(scope.tickers) != 1 or len(scope.years) != 1 or scope.quarter:
+            return None
+        values = self.metric(scope.tickers[0], metric, scope.years[0])
+        return (metric, values) if values else None

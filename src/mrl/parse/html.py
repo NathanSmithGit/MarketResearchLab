@@ -257,7 +257,7 @@ def _finalise(items: list) -> list[Block]:
         if hs is not None:
             level = level_of[hs]
             prev = blocks[-1] if blocks else None
-            if prev and prev.kind == "heading" and prev.level == level and text[:1].islower():
+            if prev and prev.kind == "heading" and text[:1].islower():
                 prev.text += " " + text  # heading wrapped onto a second line
             else:
                 blocks.append(Block("heading", text=text, level=level))

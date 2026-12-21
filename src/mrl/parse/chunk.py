@@ -212,11 +212,19 @@ def split_table(rows: list[list[str]]) -> list[str]:
     if head_tokens > MAX_TABLE_TOKENS // 2:  # unusually long header: keep it once
         head, body, head_tokens = [], rows, 0
     parts, current, tokens = [], [], head_tokens
+    subheading: list[str] | None = None
     for r in body:
         n = estimate_tokens(render_table([r]))
         if current and tokens + n > MAX_TABLE_TOKENS:
             parts.append(render_table(head + current))
             current, tokens = [], head_tokens
+            # "Adjusted Results" above a block of rows changes what every number in
+            # it means, so it has to follow them into the next part.
+            if subheading and len(r) > 1:
+                current = [subheading]
+                tokens += estimate_tokens(render_table(current))
+        if len(r) == 1:
+            subheading = r
         current.append(r)
         tokens += n
     if current:

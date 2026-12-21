@@ -18,7 +18,7 @@ class Settings(BaseSettings):
 
     # "ollama" (local) or "openai" (any OpenAI-compatible API).
     llm_provider: str = Field(default="ollama", alias="MRL_LLM_PROVIDER")
-    llm_model: str = Field(default="qwen3:4b", alias="MRL_LLM_MODEL")
+    llm_model: str = Field(default="qwen3:4b-instruct", alias="MRL_LLM_MODEL")
     llm_url: str = Field(default="", alias="MRL_LLM_URL")
     llm_api_key: str = Field(default="", alias="MRL_LLM_API_KEY", repr=False)
 

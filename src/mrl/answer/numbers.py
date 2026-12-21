@@ -67,3 +67,16 @@ def in_passage(fig: Figure, numbers: set[float]) -> bool:
     """Is the figure in the passage, allowing rounding and tables in millions?"""
     scales = (1.0,) if fig.unit in ("%", "bps") else (1.0, 1e3, 1e6, 1e9, 1e12)
     return any(abs(n * s - fig.value) <= fig.tolerance for n in numbers for s in scales)
+
+
+def table_scale(text: str) -> str:
+    """The unit a table's heading gives for its amounts: "millions", "billions" or ""."""
+    top = " ".join(text.splitlines()[:4])
+    m = re.search(r"\b(thousands|millions|billions)\b", top, re.IGNORECASE) if text.startswith("|") else None
+    return m[1].lower() if m else ""
+
+
+def lacks_scale(fig: Figure, numbers_in_scaled_tables: set[float]) -> bool:
+    """"$67,777" copied from a table in millions, without saying "million"."""
+    return fig.scale == 1 and fig.unit in ("money", "") and fig.value >= 1000 \
+        and fig.value in numbers_in_scaled_tables

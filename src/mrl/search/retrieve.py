@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import re
 from collections.abc import Iterable
 from dataclasses import dataclass
 from functools import lru_cache
@@ -18,6 +19,10 @@ from mrl.search.store import COLLECTION, by_accession, to_chunk
 
 MODES = ("hybrid", "dense", "lexical")
 DENSE_DEPTH = 1000
+_WHOLE_BANK = re.compile(
+    r"consolidated (statements?|balance|results)|financial highlights|balance sheet|statistical review"
+    r"|(selected|summary).{0,30}(financial|income|annual)|(three|five)-year|statements? of (income|financial)",
+    re.IGNORECASE)
 # Reciprocal rank fusion: smaller values trust each ranking's top places more.
 # Chosen on the dev questions (10 beat the usual 60).
 FUSION_K = 10
@@ -92,7 +97,8 @@ class Retriever:
 
     1. Read which banks and periods it is about, and search only those filings.
     2. Rank their passages three ways: by meaning (dense vectors), by the
-       question's topic words (BM25), and by whether they contain its exact phrases.
+       question's topic words (BM25), and by whether they contain its exact phrases,
+       with a preference for consolidated statements over single-segment tables.
     3. Fuse the rankings, so a passage that does well in several comes first.
     """
 
@@ -137,6 +143,11 @@ class Retriever:
                 phrases = phrase_matches(runs, docs)
                 # Among passages with equally many phrases, the closest in meaning comes first.
                 rankings.append(_ranks(np.where(phrases > 0, phrases + 1 / (1 + dense), 0)))
+                # "Net income" is in every segment's table too. Unless the question says
+                # otherwise it means the whole bank, which the consolidated statements give.
+                whole_bank = np.array([bool(_WHOLE_BANK.search(d.chunk.section)) for d in docs])
+                so_far = sum(1 / (FUSION_K + r) for r in rankings)
+                rankings.append(_ranks(np.where(whole_bank & (phrases > 0), so_far, 0)))
         fused = sum(1 / (FUSION_K + r) for r in rankings) if rankings else np.zeros(len(docs))
         best = np.argsort(-fused, kind="stable")[:k]
         return [Hit(docs[i].chunk, float(fused[i])) for i in best if fused[i] > 0]

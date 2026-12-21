@@ -36,7 +36,8 @@ class OllamaLLM:
                 # silently drop the start of the prompt.
                 "options": {"temperature": 0, "num_ctx": 8192, "seed": 0}}
         data = _post(self.client, "/api/chat", body, f"Is Ollama running, and is {self.model} pulled?")
-        return data["message"]["content"]
+        # Reasoning models can put their thinking in the reply; only the answer is wanted.
+        return data["message"]["content"].rpartition("</think>")[2]
 
 
 class OpenAICompatibleLLM:

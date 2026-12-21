@@ -177,3 +177,12 @@ def test_decorative_positioned_divs_do_not_trigger_layout_reader():
     body = "".join(f"<p>{chr(65 + i) * 9} deposits and loans grew.</p>" for i in range(20))
     out = parse_html(f"<html><body>{decoration}{body}</body></html>")
     assert sum("deposits and loans" in b.text for b in out) == 20
+
+
+def test_table_parts_keep_the_subheading_their_rows_belong_to():
+    line = [["Net income", "1,234,567", "7,654,321"]]
+    rows = [["Item", "2026", "2025"], ["Reported Results"], *line * 20, ["Adjusted Results"], *line * 60]
+    parts = ch.split_table(rows)
+    assert len(parts) > 2
+    for part in parts[2:]:
+        assert part.splitlines()[:2] == ["| Item | 2026 | 2025 |", "| Adjusted Results |"]

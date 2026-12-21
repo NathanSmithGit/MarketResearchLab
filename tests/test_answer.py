@@ -134,3 +134,47 @@ def test_providers_send_requests_and_explain_failures():
     down = httpx.Client(transport=httpx.MockTransport(lambda r: httpx.Response(404)), base_url="http://x")
     with pytest.raises(LLMError, match="Is Ollama running"):
         OllamaLLM("m", "", client=down).chat("s", "u")
+
+
+def test_closing_summary_is_checked_against_all_citations(facts):
+    good = ask("Net income was $8,725 million [1]. So income was $8,725 million.", facts)
+    assert good.warnings == [] and len(good.checks) == 2
+    bad = ask("Net income was $8,725 million [1]. So it rose to $9,999 million.", facts)
+    assert "Not found in the cited passage: $9,999 million" in bad.warnings
+
+
+def test_reported_match_prefers_the_passage_period(tmp_path):
+    old = Fact("BMO", "x", "Ratio", "Ratio", "pure", 0.130, "", "2023-10-31", 2023, "FY", "40-F", "", "", "")
+    new = Fact("BMO", "x", "Ratio", "Ratio", "pure", 0.130, "", "2026-10-31", 2026, "FY", "40-F", "", "", "")
+    write_csv([old, new], tmp_path / "BMO.csv")
+    fig = find_figures("13.0%")[0]
+    assert FactIndex(tmp_path).match(fig, ["BMO"], {"2026-10-31"}).end == "2026-10-31"
+    assert FactIndex(tmp_path).match(fig, ["BMO"], {"2023-10-31"}).end == "2023-10-31"
+
+
+def test_missing_unit_is_flagged(facts):
+    hits = [_hit("| (Canadian $ in millions) | 2025 |\n| Net income | $8,725 |")]
+    assert "Amounts are in millions." in build_prompt("Q?", hits)
+    assert any("Unit missing" in w and "$8,725" in w for w in ask("It was $8,725 [1].", facts, hits).warnings)
+    assert ask("It was $8,725 million [1].", facts, hits).warnings == []
+
+
+@pytest.mark.parametrize("question, metric", [
+    ("What was BMO's net income in fiscal 2025?", "net income"),
+    ("BMO profit 2025", "net income"),
+    ("What was BMO's U.S. Banking net income in fiscal 2025?", None),
+    ("What was BMO's adjusted net income in fiscal 2025?", None),
+    ("What was BMO's net income in Q3 2025?", None),
+    ("Compare BMO's and TD's net income in 2025", None),
+])
+def test_expected_only_for_plain_whole_bank_questions(facts, question, metric):
+    found = facts.expected(question)
+    assert (found[0] if found else None) == metric
+
+
+def test_cited_but_wrong_figure_is_caught(facts):
+    """A segment's net income really is in the passage, but isn't the bank's."""
+    hits = [_hit("| U.S. Banking net income | $2,810 |")]
+    a = Assistant(FakeRetriever(hits), FakeLLM("Net income was $2,810 million [1]."), facts).ask(
+        "What was BMO's net income in fiscal 2025?")
+    assert a.warnings == ["Doesn't match the net income the bank reported: $8,725 million"]
