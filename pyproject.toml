@@ -12,6 +12,8 @@ dependencies = [
     "requests>=2.31",
     "pydantic>=2.6",
     "pydantic-settings>=2.2",
+    "beautifulsoup4>=4.12",
+    "lxml>=5",
 ]
 
 [project.optional-dependencies]
@@ -26,3 +28,4 @@ where = ["src"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts = "-q"
+filterwarnings = ["ignore::bs4.XMLParsedAsHTMLWarning"]
