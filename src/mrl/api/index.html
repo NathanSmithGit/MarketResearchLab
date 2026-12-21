@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Market Research Lab</title>
+<style>
+  :root { color-scheme: light dark; --line: color-mix(in srgb, currentColor 18%, transparent);
+          --soft: color-mix(in srgb, currentColor 65%, transparent); --ok: #1a7f4b; --bad: #b3401c; }
+  @media (prefers-color-scheme: dark) { :root { --ok: #5fd39a; --bad: #ff9a76; } }
+  body { font: 16px/1.55 system-ui, sans-serif; max-width: 46rem; margin: 0 auto; padding: 2rem 1rem 4rem; }
+  h1 { font-size: 1.35rem; margin: 0; }
+  p.about, .meta { color: var(--soft); font-size: .9rem; }
+  form { display: flex; gap: .5rem; margin: 1.25rem 0; }
+  input { flex: 1; min-width: 0; font: inherit; padding: .6rem .75rem; border: 1px solid var(--line); border-radius: 6px; }
+  button { font: inherit; padding: .6rem 1rem; border-radius: 6px; border: 1px solid var(--line); cursor: pointer; }
+  #answer { white-space: pre-wrap; font-size: 1.05rem; }
+  h2 { font-size: .95rem; margin: 1.75rem 0 .5rem; }
+  ul { list-style: none; padding: 0; margin: 0; }
+  li { border-top: 1px solid var(--line); padding: .6rem 0; }
+  .ok { color: var(--ok); } .bad { color: var(--bad); }
+  pre { white-space: pre-wrap; overflow-wrap: anywhere; font: .8rem/1.5 ui-monospace, monospace; }
+  summary { cursor: pointer; }
+</style>
+</head>
+<body>
+<h1>Market Research Lab</h1>
+<p class="about">Ask about the big Canadian and US banks. Answers come only from their SEC filings,
+and each figure is checked against its source.</p>
+<form id="form">
+  <input id="q" aria-label="Question" required minlength="3" maxlength="500"
+         placeholder="What was BMO's net income in fiscal 2025?">
+  <button id="go">Ask</button>
+</form>
+<div id="status" class="meta" role="status"></div>
+<div id="answer"></div>
+<div id="details"></div>
+<script>
+const $ = id => document.getElementById(id);
+// Filing text and model output are untrusted: only ever inserted as text.
+const el = (tag, text, cls) => { const e = document.createElement(tag);
+  if (text) e.textContent = text; if (cls) e.className = cls; return e; };
+function section(title, items) {
+  if (!items.length) return;
+  const ul = el("ul"); ul.append(...items);
+  $("details").append(el("h2", title), ul);
+}
+$("form").addEventListener("submit", async event => {
+  event.preventDefault();
+  $("go").disabled = true; $("answer").textContent = ""; $("details").replaceChildren();
+  $("status").textContent = "Reading the filings…";
+  try {
+    const r = await fetch("/ask", { method: "POST", headers: { "Content-Type": "application/json" },
+                                    body: JSON.stringify({ question: $("q").value }) });
+    const a = await r.json();
+    if (!r.ok) throw new Error(typeof a.detail === "string" ? a.detail : "The question could not be read.");
+    $("status").textContent = ""; $("answer").textContent = a.text;
+    section("Warnings", a.warnings.map(w => el("li", w, "bad")));
+    section("Figure checks", a.checks.map(c => {
+      const li = el("li"); li.append(el("strong", c.text + " "),
+        el("span", c.in_cited_passage ? "in the cited passage" : "not in the cited passage", c.in_cited_passage ? "ok" : "bad"));
+      if (c.reported_as) li.append(el("div", "Matches reported figure: " + c.reported_as, "meta"));
+      return li; }));
+    section("Sources", a.sources.filter(s => s.cited || !a.answered).map(s => {
+      const li = el("li"), d = el("details"), link = el("a", "Open filing");
+      if (s.url.startsWith("https://www.sec.gov/")) link.href = s.url;
+      link.target = "_blank"; link.rel = "noopener";
+      d.append(el("summary", `[${s.number}] ${s.company}, fiscal ${s.fiscal_year} ${s.fiscal_period}: ${s.section}`),
+               el("pre", s.text), link);
+      li.append(d); return li; }));
+  } catch (e) { $("status").textContent = e.message; }
+  $("go").disabled = false;
+});
+</script>
+</body>
+</html>

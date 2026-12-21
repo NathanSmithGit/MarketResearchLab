@@ -13,6 +13,15 @@ class Settings(BaseSettings):
     sec_user_agent: str = Field(default="", alias="SEC_USER_AGENT")
     data_dir: Path = Field(default=Path("data"), alias="MRL_DATA_DIR")
 
+    # Empty: an embedded Qdrant database under data/. Set to use a Qdrant server.
+    qdrant_url: str = Field(default="", alias="QDRANT_URL")
+
+    # "ollama" (local) or "openai" (any OpenAI-compatible API).
+    llm_provider: str = Field(default="ollama", alias="MRL_LLM_PROVIDER")
+    llm_model: str = Field(default="qwen3:4b", alias="MRL_LLM_MODEL")
+    llm_url: str = Field(default="", alias="MRL_LLM_URL")
+    llm_api_key: str = Field(default="", alias="MRL_LLM_API_KEY", repr=False)
+
     # SEC fair-access policy allows at most 10 requests per second.
     sec_min_interval_s: float = 0.12
     max_document_bytes: int = 30_000_000
@@ -32,6 +41,14 @@ class Settings(BaseSettings):
     @property
     def chunks_dir(self) -> Path:
         return self.data_dir / "processed" / "chunks"
+
+    @property
+    def vectors_dir(self) -> Path:
+        return self.data_dir / "processed" / "vectors"
+
+    @property
+    def qdrant_dir(self) -> Path:
+        return self.data_dir / "qdrant"
 
 
 @lru_cache

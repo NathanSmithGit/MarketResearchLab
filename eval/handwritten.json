@@ -1,0 +1,32 @@
+{
+  "narrative": [
+    {"question": "What are BMO's strategic priorities?", "ticker": "BMO", "expect": "strategic priorit"},
+    {"question": "How does BMO manage cyber and information security risk?", "ticker": "BMO", "expect": "cyber(security)? (and|or) information security|information security \\(including cyber\\)|cyber.{0,80}risk"},
+    {"question": "How many bank branches does BMO have?", "ticker": "BMO", "expect": "1,600 (bank )?branches|approximately [\\d,]+ (bank )?branches"},
+    {"question": "What did RBC say about costs related to the HSBC Canada acquisition?", "ticker": "RY", "expect": "HSBC (Bank )?Canada"},
+    {"question": "What is TD doing to remediate its U.S. anti-money laundering program?", "ticker": "TD", "expect": "remediation.{0,120}(BSA/)?AML|AML.{0,120}remediation"},
+    {"question": "What is the asset limitation on TD's U.S. bank subsidiaries?", "ticker": "TD", "expect": "asset limitation"},
+    {"question": "How did the sale of Schwab shares affect TD's results?", "ticker": "TD", "expect": "sale of.{0,20}Schwab"},
+    {"question": "What stake does Scotiabank own in KeyCorp?", "ticker": "BNS", "expect": "14\\.9%.{0,80}KeyCorp|KeyCorp.{0,120}14\\.9%"},
+    {"question": "What did Scotiabank do with its banking operations in Colombia, Costa Rica and Panama?", "ticker": "BNS", "expect": "Davivienda"},
+    {"question": "What is CIBC's strategy for mass affluent clients?", "ticker": "CM", "expect": "mass affluent"},
+    {"question": "What is JPMorgan's Apple Card transaction?", "ticker": "JPM", "expect": "Apple Card"},
+    {"question": "How did the First Republic acquisition affect JPMorgan's results?", "ticker": "JPM", "expect": "First Republic"},
+    {"question": "How does Bank of America define reputational risk?", "ticker": "BAC", "expect": "reputational risk is the risk"},
+    {"question": "What do the 2020 consent orders require of Citigroup?", "ticker": "C", "expect": "consent orders? require"},
+    {"question": "What is Citi doing with Banamex?", "ticker": "C", "expect": "Banamex"},
+    {"question": "Which consent order with the Federal Reserve is Wells Fargo subject to?", "ticker": "WFC", "expect": "February 2018 consent order"}
+  ],
+  "unanswerable": [
+    "What was BMO's net income in fiscal 2035?",
+    "What was TD's net income in fiscal 2012?",
+    "How many iPhones did Apple sell in 2025?",
+    "What will RBC's share price be next year?",
+    "What is the home address of BMO's chief executive officer?",
+    "How many customers does Scotiabank have in Japan's Hokkaido region?",
+    "What was CIBC's revenue from cryptocurrency mining in fiscal 2025?",
+    "What did JPMorgan pay for its acquisition of Bank of Montreal?",
+    "What is Wells Fargo's market share in German mortgages?",
+    "What is Citigroup's internal password policy for administrators?"
+  ]
+}

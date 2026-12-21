@@ -1,0 +1,31 @@
+# First run:
+#   docker compose up -d --build
+#   docker compose exec ollama ollama pull qwen3:4b
+#   docker compose run --rm api mrl index      (needs filings parsed into ./data)
+#   docker compose restart api
+# Then open http://localhost:8000
+services:
+  qdrant:
+    image: qdrant/qdrant:v1.21.0
+    volumes: ["qdrant:/qdrant/storage"]
+
+  ollama:
+    image: ollama/ollama:latest
+    volumes: ["ollama:/root/.ollama"]
+    # To use an NVIDIA GPU, uncomment:
+    # deploy: {resources: {reservations: {devices: [{driver: nvidia, count: 1, capabilities: [gpu]}]}}}
+
+  api:
+    build: .
+    depends_on: [qdrant, ollama]
+    environment:
+      QDRANT_URL: http://qdrant:6333
+      MRL_LLM_URL: http://ollama:11434
+      MRL_LLM_MODEL: ${MRL_LLM_MODEL:-qwen3:4b}
+    volumes: ["./data:/app/data"]
+    ports: ["127.0.0.1:8000:8000"]
+    restart: unless-stopped  # waits out Qdrant's start-up
+
+volumes:
+  qdrant:
+  ollama:

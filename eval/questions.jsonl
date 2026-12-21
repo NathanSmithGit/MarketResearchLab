@@ -1,0 +1,204 @@
+{"id": "fea1a76334", "question": "What was BMO's net income in fiscal 2024?", "kind": "number", "split": "test", "ticker": "BMO", "values": [7327000000.0], "expect": "net income"}
+{"id": "4f317d954b", "question": "What was BMO's total revenue in fiscal 2024?", "kind": "number", "split": "test", "ticker": "BMO", "values": [32795000000.0], "expect": "revenue"}
+{"id": "286a6562d7", "question": "What was BMO's total assets in fiscal 2024?", "kind": "number", "split": "dev", "ticker": "BMO", "values": [1409647000000.0], "expect": "total assets"}
+{"id": "9e7e305e3a", "question": "What was BMO's diluted earnings per share in fiscal 2024?", "kind": "number", "split": "dev", "ticker": "BMO", "values": [9.51], "expect": "diluted"}
+{"id": "b8ee574f68", "question": "What was BMO's net interest income in fiscal 2024?", "kind": "number", "split": "test", "ticker": "BMO", "values": [19468000000.0], "expect": "net interest income"}
+{"id": "4a1eb35fa9", "question": "What was BMO's total equity in fiscal 2024?", "kind": "number", "split": "dev", "ticker": "BMO", "values": [84286000000.0], "expect": "equity"}
+{"id": "2838b8c097", "question": "What was BMO's income tax expense in fiscal 2024?", "kind": "number", "split": "test", "ticker": "BMO", "values": [2208000000.0], "expect": "income tax"}
+{"id": "799204ae38", "question": "What was BMO's goodwill in fiscal 2024?", "kind": "number", "split": "test", "ticker": "BMO", "values": [16774000000.0], "expect": "goodwill"}
+{"id": "8038321e11", "question": "What was BMO's net income in fiscal 2025?", "kind": "number", "split": "test", "ticker": "BMO", "values": [8725000000.0], "expect": "net income"}
+{"id": "0a928427ef", "question": "What was BMO's total revenue in fiscal 2025?", "kind": "number", "split": "test", "ticker": "BMO", "values": [36274000000.0], "expect": "revenue"}
+{"id": "e928ca4680", "question": "What was BMO's total assets in fiscal 2025?", "kind": "number", "split": "test", "ticker": "BMO", "values": [1476802000000.0], "expect": "total assets"}
+{"id": "b7144d1d1a", "question": "What was BMO's diluted earnings per share in fiscal 2025?", "kind": "number", "split": "test", "ticker": "BMO", "values": [11.44], "expect": "diluted"}
+{"id": "594d940497", "question": "What was BMO's net interest income in fiscal 2025?", "kind": "number", "split": "test", "ticker": "BMO", "values": [21487000000.0], "expect": "net interest income"}
+{"id": "3817306320", "question": "What was BMO's total equity in fiscal 2025?", "kind": "number", "split": "test", "ticker": "BMO", "values": [88100000000.0], "expect": "equity"}
+{"id": "f3efb9b629", "question": "What was BMO's income tax expense in fiscal 2025?", "kind": "number", "split": "dev", "ticker": "BMO", "values": [2825000000.0], "expect": "income tax"}
+{"id": "37ab3e394f", "question": "What was BMO's goodwill in fiscal 2025?", "kind": "number", "split": "test", "ticker": "BMO", "values": [16797000000.0], "expect": "goodwill"}
+{"id": "b3212b1e87", "question": "What was BMO's net income in fiscal 2026?", "kind": "number", "split": "test", "ticker": "BMO", "values": [9389000000.0], "expect": "net income"}
+{"id": "f3074f4574", "question": "What was BMO's total revenue in fiscal 2026?", "kind": "number", "split": "test", "ticker": "BMO", "values": [38957000000.0], "expect": "revenue"}
+{"id": "54afc09a06", "question": "What was BMO's total assets in fiscal 2026?", "kind": "number", "split": "test", "ticker": "BMO", "values": [1529062000000.0], "expect": "total assets"}
+{"id": "d98b9fa224", "question": "What was BMO's diluted earnings per share in fiscal 2026?", "kind": "number", "split": "test", "ticker": "BMO", "values": [12.7], "expect": "diluted"}
+{"id": "1e7baa31ee", "question": "What was BMO's net interest income in fiscal 2026?", "kind": "number", "split": "test", "ticker": "BMO", "values": [22296000000.0], "expect": "net interest income"}
+{"id": "c036a8a2d0", "question": "What was BMO's total equity in fiscal 2026?", "kind": "number", "split": "test", "ticker": "BMO", "values": [86462000000.0], "expect": "equity"}
+{"id": "addb5490c5", "question": "What was BMO's income tax expense in fiscal 2026?", "kind": "number", "split": "test", "ticker": "BMO", "values": [3328000000.0], "expect": "income tax"}
+{"id": "fda345afbf", "question": "What was BMO's goodwill in fiscal 2026?", "kind": "number", "split": "dev", "ticker": "BMO", "values": [15761000000.0], "expect": "goodwill"}
+{"id": "67048e3461", "question": "What was RBC's net income in fiscal 2024?", "kind": "number", "split": "dev", "ticker": "RY", "values": [16240000000.0], "expect": "net income"}
+{"id": "16bb2c9f62", "question": "What was RBC's total revenue in fiscal 2024?", "kind": "number", "split": "test", "ticker": "RY", "values": [57344000000.0], "expect": "revenue"}
+{"id": "fbb3620bea", "question": "What was RBC's total assets in fiscal 2024?", "kind": "number", "split": "test", "ticker": "RY", "values": [2171582000000.0], "expect": "total assets"}
+{"id": "2cd61c6d2a", "question": "What was RBC's diluted earnings per share in fiscal 2024?", "kind": "number", "split": "dev", "ticker": "RY", "values": [11.25], "expect": "diluted"}
+{"id": "159e9ca206", "question": "What was RBC's total equity in fiscal 2024?", "kind": "number", "split": "test", "ticker": "RY", "values": [127192000000.0], "expect": "equity"}
+{"id": "4e4c4be5fd", "question": "What was RBC's income tax expense in fiscal 2024?", "kind": "number", "split": "test", "ticker": "RY", "values": [3622000000.0], "expect": "income tax"}
+{"id": "da92545356", "question": "What was RBC's goodwill in fiscal 2024?", "kind": "number", "split": "dev", "ticker": "RY", "values": [19286000000.0], "expect": "goodwill"}
+{"id": "421a9f5c58", "question": "What was RBC's net income in fiscal 2025?", "kind": "number", "split": "test", "ticker": "RY", "values": [20369000000.0], "expect": "net income"}
+{"id": "a555491090", "question": "What was RBC's total revenue in fiscal 2025?", "kind": "number", "split": "test", "ticker": "RY", "values": [66605000000.0], "expect": "revenue"}
+{"id": "7a03905cc2", "question": "What was RBC's total assets in fiscal 2025?", "kind": "number", "split": "test", "ticker": "RY", "values": [2325006000000.0], "expect": "total assets"}
+{"id": "df354ff184", "question": "What was RBC's diluted earnings per share in fiscal 2025?", "kind": "number", "split": "dev", "ticker": "RY", "values": [14.07], "expect": "diluted"}
+{"id": "91f77a938b", "question": "What was RBC's total equity in fiscal 2025?", "kind": "number", "split": "dev", "ticker": "RY", "values": [139151000000.0], "expect": "equity"}
+{"id": "1b31205a25", "question": "What was RBC's income tax expense in fiscal 2025?", "kind": "number", "split": "dev", "ticker": "RY", "values": [5282000000.0], "expect": "income tax"}
+{"id": "b26e260a1b", "question": "What was RBC's goodwill in fiscal 2025?", "kind": "number", "split": "dev", "ticker": "RY", "values": [19405000000.0], "expect": "goodwill"}
+{"id": "c3c9207c29", "question": "What was RBC's net income in fiscal 2026?", "kind": "number", "split": "test", "ticker": "RY", "values": [23103000000.0], "expect": "net income"}
+{"id": "755f6efc3c", "question": "What was RBC's total revenue in fiscal 2026?", "kind": "number", "split": "test", "ticker": "RY", "values": [72196000000.0], "expect": "revenue"}
+{"id": "ccdea2b63f", "question": "What was RBC's total assets in fiscal 2026?", "kind": "number", "split": "test", "ticker": "RY", "values": [2582924000000.0], "expect": "total assets"}
+{"id": "1e6f658f20", "question": "What was RBC's diluted earnings per share in fiscal 2026?", "kind": "number", "split": "test", "ticker": "RY", "values": [16.18], "expect": "diluted"}
+{"id": "c3e6d476db", "question": "What was RBC's total equity in fiscal 2026?", "kind": "number", "split": "test", "ticker": "RY", "values": [146070000000.0], "expect": "equity"}
+{"id": "7c520e8d8c", "question": "What was RBC's income tax expense in fiscal 2026?", "kind": "number", "split": "dev", "ticker": "RY", "values": [6496000000.0], "expect": "income tax"}
+{"id": "706fa56bec", "question": "What was RBC's goodwill in fiscal 2026?", "kind": "number", "split": "test", "ticker": "RY", "values": [19424000000.0], "expect": "goodwill"}
+{"id": "3a9527b95d", "question": "What was TD's net income in fiscal 2024?", "kind": "number", "split": "dev", "ticker": "TD", "values": [8842000000.0], "expect": "net income"}
+{"id": "63b586ab20", "question": "What was TD's total revenue in fiscal 2024?", "kind": "number", "split": "test", "ticker": "TD", "values": [57223000000.0], "expect": "revenue"}
+{"id": "e090f27518", "question": "What was TD's total assets in fiscal 2024?", "kind": "number", "split": "dev", "ticker": "TD", "values": [2061751000000.0], "expect": "total assets"}
+{"id": "c878a77875", "question": "What was TD's diluted earnings per share in fiscal 2024?", "kind": "number", "split": "test", "ticker": "TD", "values": [4.72], "expect": "diluted"}
+{"id": "2a15f2c37e", "question": "What was TD's total equity in fiscal 2024?", "kind": "number", "split": "dev", "ticker": "TD", "values": [115160000000.0], "expect": "equity"}
+{"id": "62a955a0d5", "question": "What was TD's income tax expense in fiscal 2024?", "kind": "number", "split": "dev", "ticker": "TD", "values": [2691000000.0], "expect": "income tax"}
+{"id": "b33e56180c", "question": "What was TD's goodwill in fiscal 2024?", "kind": "number", "split": "test", "ticker": "TD", "values": [18851000000.0], "expect": "goodwill"}
+{"id": "18b3564c8d", "question": "What was TD's net income in fiscal 2025?", "kind": "number", "split": "test", "ticker": "TD", "values": [20538000000.0], "expect": "net income"}
+{"id": "90d2c731f5", "question": "What was TD's total revenue in fiscal 2025?", "kind": "number", "split": "dev", "ticker": "TD", "values": [67777000000.0], "expect": "revenue"}
+{"id": "9b6331bad4", "question": "What was TD's total assets in fiscal 2025?", "kind": "number", "split": "dev", "ticker": "TD", "values": [2094558000000.0], "expect": "total assets"}
+{"id": "b9a2a83e0e", "question": "What was TD's diluted earnings per share in fiscal 2025?", "kind": "number", "split": "test", "ticker": "TD", "values": [11.56], "expect": "diluted"}
+{"id": "7a9373a498", "question": "What was TD's total equity in fiscal 2025?", "kind": "number", "split": "test", "ticker": "TD", "values": [127827000000.0], "expect": "equity"}
+{"id": "9da3591c52", "question": "What was TD's income tax expense in fiscal 2025?", "kind": "number", "split": "dev", "ticker": "TD", "values": [3410000000.0], "expect": "income tax"}
+{"id": "b4b1cf8cab", "question": "What was TD's goodwill in fiscal 2025?", "kind": "number", "split": "test", "ticker": "TD", "values": [18980000000.0], "expect": "goodwill"}
+{"id": "4a4616eb42", "question": "What was TD's net income in fiscal 2026?", "kind": "number", "split": "test", "ticker": "TD", "values": [17112000000.0], "expect": "net income"}
+{"id": "95397bc789", "question": "What was TD's total revenue in fiscal 2026?", "kind": "number", "split": "test", "ticker": "TD", "values": [66010000000.0], "expect": "revenue"}
+{"id": "e8c4400aa4", "question": "What was TD's total assets in fiscal 2026?", "kind": "number", "split": "dev", "ticker": "TD", "values": [2124274000000.0], "expect": "total assets"}
+{"id": "cb29c39e20", "question": "What was TD's diluted earnings per share in fiscal 2026?", "kind": "number", "split": "test", "ticker": "TD", "values": [9.94], "expect": "diluted"}
+{"id": "d875622f79", "question": "What was TD's total equity in fiscal 2026?", "kind": "number", "split": "test", "ticker": "TD", "values": [125173000000.0], "expect": "equity"}
+{"id": "8cdfa2a3f9", "question": "What was TD's income tax expense in fiscal 2026?", "kind": "number", "split": "dev", "ticker": "TD", "values": [4228000000.0], "expect": "income tax"}
+{"id": "5f1f4214d1", "question": "What was TD's goodwill in fiscal 2026?", "kind": "number", "split": "test", "ticker": "TD", "values": [18908000000.0], "expect": "goodwill"}
+{"id": "469dd5c476", "question": "What was Scotiabank's net income in fiscal 2024?", "kind": "number", "split": "dev", "ticker": "BNS", "values": [7892000000.0], "expect": "net income"}
+{"id": "69a38ef83d", "question": "What was Scotiabank's total revenue in fiscal 2024?", "kind": "number", "split": "test", "ticker": "BNS", "values": [33670000000.0], "expect": "revenue"}
+{"id": "28b5711f03", "question": "What was Scotiabank's total assets in fiscal 2024?", "kind": "number", "split": "test", "ticker": "BNS", "values": [1412027000000.0], "expect": "total assets"}
+{"id": "1085c7fb7f", "question": "What was Scotiabank's diluted earnings per share in fiscal 2024?", "kind": "number", "split": "test", "ticker": "BNS", "values": [5.87], "expect": "diluted"}
+{"id": "8e49430647", "question": "What was Scotiabank's net interest income in fiscal 2024?", "kind": "number", "split": "test", "ticker": "BNS", "values": [19252000000.0], "expect": "net interest income"}
+{"id": "80a78f4b89", "question": "What was Scotiabank's total equity in fiscal 2024?", "kind": "number", "split": "test", "ticker": "BNS", "values": [84076000000.0], "expect": "equity"}
+{"id": "491503ffac", "question": "What was Scotiabank's income tax expense in fiscal 2024?", "kind": "number", "split": "test", "ticker": "BNS", "values": [2032000000.0], "expect": "income tax"}
+{"id": "212cdb1c05", "question": "What was Scotiabank's goodwill in fiscal 2024?", "kind": "number", "split": "test", "ticker": "BNS", "values": [8961000000.0], "expect": "goodwill"}
+{"id": "37b2940da1", "question": "What was Scotiabank's net income in fiscal 2025?", "kind": "number", "split": "test", "ticker": "BNS", "values": [7758000000.0], "expect": "net income"}
+{"id": "036e6a7490", "question": "What was Scotiabank's total revenue in fiscal 2025?", "kind": "number", "split": "dev", "ticker": "BNS", "values": [37741000000.0], "expect": "revenue"}
+{"id": "20bfc30e64", "question": "What was Scotiabank's total assets in fiscal 2025?", "kind": "number", "split": "dev", "ticker": "BNS", "values": [1460042000000.0], "expect": "total assets"}
+{"id": "57430e8c19", "question": "What was Scotiabank's diluted earnings per share in fiscal 2025?", "kind": "number", "split": "test", "ticker": "BNS", "values": [5.67], "expect": "diluted"}
+{"id": "ff367046d2", "question": "What was Scotiabank's net interest income in fiscal 2025?", "kind": "number", "split": "test", "ticker": "BNS", "values": [21522000000.0], "expect": "net interest income"}
+{"id": "584cfec01d", "question": "What was Scotiabank's total equity in fiscal 2025?", "kind": "number", "split": "dev", "ticker": "BNS", "values": [88587000000.0], "expect": "equity"}
+{"id": "d9f8bb8f54", "question": "What was Scotiabank's income tax expense in fiscal 2025?", "kind": "number", "split": "test", "ticker": "BNS", "values": [2751000000.0], "expect": "income tax"}
+{"id": "db6f824a61", "question": "What was Scotiabank's goodwill in fiscal 2025?", "kind": "number", "split": "dev", "ticker": "BNS", "values": [8585000000.0], "expect": "goodwill"}
+{"id": "83712606ff", "question": "What was Scotiabank's net income in fiscal 2026?", "kind": "number", "split": "test", "ticker": "BNS", "values": [10662000000.0], "expect": "net income"}
+{"id": "b0dd89255a", "question": "What was Scotiabank's total revenue in fiscal 2026?", "kind": "number", "split": "test", "ticker": "BNS", "values": [40190000000.0], "expect": "revenue"}
+{"id": "7f41daa5a4", "question": "What was Scotiabank's total assets in fiscal 2026?", "kind": "number", "split": "test", "ticker": "BNS", "values": [1543767000000.0], "expect": "total assets"}
+{"id": "af3e1f54df", "question": "What was Scotiabank's diluted earnings per share in fiscal 2026?", "kind": "number", "split": "test", "ticker": "BNS", "values": [8.14], "expect": "diluted"}
+{"id": "1bbff8bdfc", "question": "What was Scotiabank's net interest income in fiscal 2026?", "kind": "number", "split": "test", "ticker": "BNS", "values": [22742000000.0], "expect": "net interest income"}
+{"id": "8e94be4126", "question": "What was Scotiabank's total equity in fiscal 2026?", "kind": "number", "split": "test", "ticker": "BNS", "values": [87823000000.0], "expect": "equity"}
+{"id": "71ce72a4cb", "question": "What was Scotiabank's income tax expense in fiscal 2026?", "kind": "number", "split": "test", "ticker": "BNS", "values": [3455000000.0], "expect": "income tax"}
+{"id": "99ad29cc7e", "question": "What was Scotiabank's goodwill in fiscal 2026?", "kind": "number", "split": "test", "ticker": "BNS", "values": [8503000000.0], "expect": "goodwill"}
+{"id": "041147ca05", "question": "What was CIBC's net income in fiscal 2024?", "kind": "number", "split": "dev", "ticker": "CM", "values": [7154000000.0], "expect": "net income"}
+{"id": "3f73f61468", "question": "What was CIBC's total revenue in fiscal 2024?", "kind": "number", "split": "dev", "ticker": "CM", "values": [25606000000.0], "expect": "revenue"}
+{"id": "2538420f88", "question": "What was CIBC's total assets in fiscal 2024?", "kind": "number", "split": "dev", "ticker": "CM", "values": [1041985000000.0], "expect": "total assets"}
+{"id": "064814c81e", "question": "What was CIBC's diluted earnings per share in fiscal 2024?", "kind": "number", "split": "dev", "ticker": "CM", "values": [7.28], "expect": "diluted"}
+{"id": "b2ec78a7b9", "question": "What was CIBC's net interest income in fiscal 2024?", "kind": "number", "split": "test", "ticker": "CM", "values": [13695000000.0], "expect": "net interest income"}
+{"id": "9ed43db3a4", "question": "What was CIBC's total equity in fiscal 2024?", "kind": "number", "split": "test", "ticker": "CM", "values": [59007000000.0], "expect": "equity"}
+{"id": "35e2aa293b", "question": "What was CIBC's income tax expense in fiscal 2024?", "kind": "number", "split": "test", "ticker": "CM", "values": [2012000000.0], "expect": "income tax"}
+{"id": "9609682893", "question": "What was CIBC's goodwill in fiscal 2024?", "kind": "number", "split": "test", "ticker": "CM", "values": [5443000000.0], "expect": "goodwill"}
+{"id": "f4ff3ae415", "question": "What was CIBC's net income in fiscal 2025?", "kind": "number", "split": "test", "ticker": "CM", "values": [8454000000.0], "expect": "net income"}
+{"id": "87daad5170", "question": "What was CIBC's total revenue in fiscal 2025?", "kind": "number", "split": "test", "ticker": "CM", "values": [29133000000.0], "expect": "revenue"}
+{"id": "5b96d83567", "question": "What was CIBC's total assets in fiscal 2025?", "kind": "number", "split": "test", "ticker": "CM", "values": [1116938000000.0], "expect": "total assets"}
+{"id": "53bab279cc", "question": "What was CIBC's diluted earnings per share in fiscal 2025?", "kind": "number", "split": "test", "ticker": "CM", "values": [8.57], "expect": "diluted"}
+{"id": "897ed45998", "question": "What was CIBC's net interest income in fiscal 2025?", "kind": "number", "split": "test", "ticker": "CM", "values": [15769000000.0], "expect": "net interest income"}
+{"id": "908b9c09f1", "question": "What was CIBC's total equity in fiscal 2025?", "kind": "number", "split": "dev", "ticker": "CM", "values": [64413000000.0], "expect": "equity"}
+{"id": "3eb4520dd8", "question": "What was CIBC's income tax expense in fiscal 2025?", "kind": "number", "split": "test", "ticker": "CM", "values": [2485000000.0], "expect": "income tax"}
+{"id": "c821c9f5bf", "question": "What was CIBC's goodwill in fiscal 2025?", "kind": "number", "split": "test", "ticker": "CM", "values": [5475000000.0], "expect": "goodwill"}
+{"id": "09bc3ebc84", "question": "What was CIBC's net income in fiscal 2026?", "kind": "number", "split": "test", "ticker": "CM", "values": [10307000000.0], "expect": "net income"}
+{"id": "aab1314833", "question": "What was CIBC's total revenue in fiscal 2026?", "kind": "number", "split": "test", "ticker": "CM", "values": [32955000000.0], "expect": "revenue"}
+{"id": "d33ae83ebb", "question": "What was CIBC's total assets in fiscal 2026?", "kind": "number", "split": "dev", "ticker": "CM", "values": [1194435000000.0], "expect": "total assets"}
+{"id": "014b284ee7", "question": "What was CIBC's diluted earnings per share in fiscal 2026?", "kind": "number", "split": "test", "ticker": "CM", "values": [10.63], "expect": "diluted"}
+{"id": "2b7820368c", "question": "What was CIBC's net interest income in fiscal 2026?", "kind": "number", "split": "test", "ticker": "CM", "values": [17728000000.0], "expect": "net interest income"}
+{"id": "aa5af1ef54", "question": "What was CIBC's total equity in fiscal 2026?", "kind": "number", "split": "test", "ticker": "CM", "values": [67984000000.0], "expect": "equity"}
+{"id": "d9a8c7300d", "question": "What was CIBC's income tax expense in fiscal 2026?", "kind": "number", "split": "test", "ticker": "CM", "values": [2559000000.0], "expect": "income tax"}
+{"id": "91ccf09eaf", "question": "What was CIBC's goodwill in fiscal 2026?", "kind": "number", "split": "test", "ticker": "CM", "values": [5421000000.0], "expect": "goodwill"}
+{"id": "2c3e33a16a", "question": "What was JPMorgan's net income in fiscal 2024?", "kind": "number", "split": "dev", "ticker": "JPM", "values": [58471000000.0], "expect": "net income"}
+{"id": "f0f589921c", "question": "What was JPMorgan's total revenue in fiscal 2024?", "kind": "number", "split": "test", "ticker": "JPM", "values": [177556000000.0], "expect": "revenue"}
+{"id": "9066efc565", "question": "What was JPMorgan's total assets in fiscal 2024?", "kind": "number", "split": "dev", "ticker": "JPM", "values": [4002814000000.0], "expect": "total assets"}
+{"id": "8c5a24025c", "question": "What was JPMorgan's diluted earnings per share in fiscal 2024?", "kind": "number", "split": "dev", "ticker": "JPM", "values": [19.75], "expect": "diluted"}
+{"id": "3d58c45489", "question": "What was JPMorgan's net interest income in fiscal 2024?", "kind": "number", "split": "dev", "ticker": "JPM", "values": [92583000000.0], "expect": "net interest income"}
+{"id": "bfa21b78b5", "question": "What was JPMorgan's total equity in fiscal 2024?", "kind": "number", "split": "dev", "ticker": "JPM", "values": [344758000000.0], "expect": "equity"}
+{"id": "ff831fbb09", "question": "What was JPMorgan's income tax expense in fiscal 2024?", "kind": "number", "split": "dev", "ticker": "JPM", "values": [16610000000.0], "expect": "income tax"}
+{"id": "35c7c748f3", "question": "What was JPMorgan's goodwill in fiscal 2024?", "kind": "number", "split": "test", "ticker": "JPM", "values": [52565000000.0], "expect": "goodwill"}
+{"id": "861134c7b1", "question": "What was JPMorgan's net income in fiscal 2025?", "kind": "number", "split": "dev", "ticker": "JPM", "values": [57048000000.0], "expect": "net income"}
+{"id": "d7e135dd87", "question": "What was JPMorgan's total revenue in fiscal 2025?", "kind": "number", "split": "test", "ticker": "JPM", "values": [182447000000.0], "expect": "revenue"}
+{"id": "b20b22d4a3", "question": "What was JPMorgan's total assets in fiscal 2025?", "kind": "number", "split": "dev", "ticker": "JPM", "values": [4424900000000.0], "expect": "total assets"}
+{"id": "010f21cd6b", "question": "What was JPMorgan's diluted earnings per share in fiscal 2025?", "kind": "number", "split": "test", "ticker": "JPM", "values": [20.02], "expect": "diluted"}
+{"id": "3e6c6ebe30", "question": "What was JPMorgan's net interest income in fiscal 2025?", "kind": "number", "split": "dev", "ticker": "JPM", "values": [95443000000.0], "expect": "net interest income"}
+{"id": "adc25db944", "question": "What was JPMorgan's total equity in fiscal 2025?", "kind": "number", "split": "dev", "ticker": "JPM", "values": [362438000000.0], "expect": "equity"}
+{"id": "fc8645bdd1", "question": "What was JPMorgan's income tax expense in fiscal 2025?", "kind": "number", "split": "dev", "ticker": "JPM", "values": [15547000000.0], "expect": "income tax"}
+{"id": "9d83453ae1", "question": "What was JPMorgan's goodwill in fiscal 2025?", "kind": "number", "split": "dev", "ticker": "JPM", "values": [52731000000.0], "expect": "goodwill"}
+{"id": "11bda55821", "question": "What was Bank of America's net income in fiscal 2024?", "kind": "number", "split": "dev", "ticker": "BAC", "values": [26973000000.0, 27132000000.0], "expect": "net income"}
+{"id": "f62a7fd265", "question": "What was Bank of America's total revenue in fiscal 2024?", "kind": "number", "split": "dev", "ticker": "BAC", "values": [101887000000.0, 105856000000.0], "expect": "revenue"}
+{"id": "04df636490", "question": "What was Bank of America's total assets in fiscal 2024?", "kind": "number", "split": "dev", "ticker": "BAC", "values": [3261299000000.0, 3261519000000.0], "expect": "total assets"}
+{"id": "6de6179ccf", "question": "What was Bank of America's diluted earnings per share in fiscal 2024?", "kind": "number", "split": "test", "ticker": "BAC", "values": [3.19, 3.21], "expect": "diluted"}
+{"id": "5f6cba3320", "question": "What was Bank of America's net interest income in fiscal 2024?", "kind": "number", "split": "test", "ticker": "BAC", "values": [56060000000.0], "expect": "net interest income"}
+{"id": "687c4c9090", "question": "What was Bank of America's total equity in fiscal 2024?", "kind": "number", "split": "test", "ticker": "BAC", "values": [293963000000.0, 295559000000.0], "expect": "equity"}
+{"id": "a56dfcd8bd", "question": "What was Bank of America's income tax expense in fiscal 2024?", "kind": "number", "split": "test", "ticker": "BAC", "values": [2122000000.0, 6250000000.0], "expect": "income tax"}
+{"id": "b46fd84721", "question": "What was Bank of America's goodwill in fiscal 2024?", "kind": "number", "split": "test", "ticker": "BAC", "values": [69021000000.0], "expect": "goodwill"}
+{"id": "42def7a88a", "question": "What was Bank of America's net income in fiscal 2025?", "kind": "number", "split": "dev", "ticker": "BAC", "values": [30509000000.0], "expect": "net income"}
+{"id": "2e6df63e50", "question": "What was Bank of America's total revenue in fiscal 2025?", "kind": "number", "split": "dev", "ticker": "BAC", "values": [113097000000.0], "expect": "revenue"}
+{"id": "e64988b423", "question": "What was Bank of America's total assets in fiscal 2025?", "kind": "number", "split": "dev", "ticker": "BAC", "values": [3411738000000.0], "expect": "total assets"}
+{"id": "7fed02b74c", "question": "What was Bank of America's diluted earnings per share in fiscal 2025?", "kind": "number", "split": "dev", "ticker": "BAC", "values": [3.81], "expect": "diluted"}
+{"id": "9969d81124", "question": "What was Bank of America's net interest income in fiscal 2025?", "kind": "number", "split": "dev", "ticker": "BAC", "values": [60096000000.0], "expect": "net interest income"}
+{"id": "08a9ab6f32", "question": "What was Bank of America's total equity in fiscal 2025?", "kind": "number", "split": "dev", "ticker": "BAC", "values": [303243000000.0], "expect": "equity"}
+{"id": "4c8d9df829", "question": "What was Bank of America's income tax expense in fiscal 2025?", "kind": "number", "split": "test", "ticker": "BAC", "values": [7186000000.0], "expect": "income tax"}
+{"id": "a733fb8b81", "question": "What was Bank of America's goodwill in fiscal 2025?", "kind": "number", "split": "dev", "ticker": "BAC", "values": [69021000000.0], "expect": "goodwill"}
+{"id": "db6468d6d3", "question": "What was Citigroup's net income in fiscal 2024?", "kind": "number", "split": "test", "ticker": "C", "values": [12682000000.0, 12833000000.0], "expect": "net income"}
+{"id": "6985bf9b50", "question": "What was Citigroup's total revenue in fiscal 2024?", "kind": "number", "split": "test", "ticker": "C", "values": [80722000000.0, 81139000000.0], "expect": "revenue"}
+{"id": "a4c02a84f0", "question": "What was Citigroup's total assets in fiscal 2024?", "kind": "number", "split": "test", "ticker": "C", "values": [2352945000000.0, 2353000000000.0], "expect": "total assets"}
+{"id": "42a9ea3393", "question": "What was Citigroup's diluted earnings per share in fiscal 2024?", "kind": "number", "split": "test", "ticker": "C", "values": [5.94], "expect": "diluted"}
+{"id": "7ddc00e653", "question": "What was Citigroup's net interest income in fiscal 2024?", "kind": "number", "split": "test", "ticker": "C", "values": [54095000000.0], "expect": "net interest income"}
+{"id": "97f91dbcc5", "question": "What was Citigroup's total equity in fiscal 2024?", "kind": "number", "split": "test", "ticker": "C", "values": [208598000000.0], "expect": "equity"}
+{"id": "65d9978d43", "question": "What was Citigroup's income tax expense in fiscal 2024?", "kind": "number", "split": "test", "ticker": "C", "values": [4211000000.0], "expect": "income tax"}
+{"id": "f442c783c2", "question": "What was Citigroup's goodwill in fiscal 2024?", "kind": "number", "split": "test", "ticker": "C", "values": [19300000000.0], "expect": "goodwill"}
+{"id": "9766bc4a21", "question": "What was Citigroup's net income in fiscal 2025?", "kind": "number", "split": "test", "ticker": "C", "values": [14306000000.0, 14452000000.0], "expect": "net income"}
+{"id": "4647998e60", "question": "What was Citigroup's total revenue in fiscal 2025?", "kind": "number", "split": "dev", "ticker": "C", "values": [85225000000.0], "expect": "revenue"}
+{"id": "e848ccc57f", "question": "What was Citigroup's total assets in fiscal 2025?", "kind": "number", "split": "dev", "ticker": "C", "values": [2657000000000.0, 2657202000000.0], "expect": "total assets"}
+{"id": "4cc10b9ad6", "question": "What was Citigroup's diluted earnings per share in fiscal 2025?", "kind": "number", "split": "test", "ticker": "C", "values": [6.99], "expect": "diluted"}
+{"id": "99ed5849a6", "question": "What was Citigroup's net interest income in fiscal 2025?", "kind": "number", "split": "dev", "ticker": "C", "values": [59792000000.0], "expect": "net interest income"}
+{"id": "968542215c", "question": "What was Citigroup's total equity in fiscal 2025?", "kind": "number", "split": "test", "ticker": "C", "values": [212291000000.0], "expect": "equity"}
+{"id": "6e54a03064", "question": "What was Citigroup's income tax expense in fiscal 2025?", "kind": "number", "split": "dev", "ticker": "C", "values": [5373000000.0], "expect": "income tax"}
+{"id": "6de8bf6110", "question": "What was Citigroup's goodwill in fiscal 2025?", "kind": "number", "split": "dev", "ticker": "C", "values": [19098000000.0], "expect": "goodwill"}
+{"id": "3b8046c664", "question": "What was Wells Fargo's net income in fiscal 2024?", "kind": "number", "split": "test", "ticker": "WFC", "values": [19722000000.0], "expect": "net income"}
+{"id": "106b515b26", "question": "What was Wells Fargo's total revenue in fiscal 2024?", "kind": "number", "split": "test", "ticker": "WFC", "values": [82296000000.0], "expect": "revenue"}
+{"id": "024012611f", "question": "What was Wells Fargo's total assets in fiscal 2024?", "kind": "number", "split": "test", "ticker": "WFC", "values": [1929845000000.0], "expect": "total assets"}
+{"id": "c08a581ea0", "question": "What was Wells Fargo's diluted earnings per share in fiscal 2024?", "kind": "number", "split": "test", "ticker": "WFC", "values": [5.37], "expect": "diluted"}
+{"id": "1420f7754b", "question": "What was Wells Fargo's net interest income in fiscal 2024?", "kind": "number", "split": "test", "ticker": "WFC", "values": [47676000000.0], "expect": "net interest income"}
+{"id": "bbc127dd92", "question": "What was Wells Fargo's total equity in fiscal 2024?", "kind": "number", "split": "test", "ticker": "WFC", "values": [179120000000.0], "expect": "equity"}
+{"id": "3e6054d1ea", "question": "What was Wells Fargo's income tax expense in fiscal 2024?", "kind": "number", "split": "dev", "ticker": "WFC", "values": [3399000000.0], "expect": "income tax"}
+{"id": "e2cb10a532", "question": "What was Wells Fargo's goodwill in fiscal 2024?", "kind": "number", "split": "dev", "ticker": "WFC", "values": [25167000000.0], "expect": "goodwill"}
+{"id": "8b5b21c32c", "question": "What was Wells Fargo's net income in fiscal 2025?", "kind": "number", "split": "test", "ticker": "WFC", "values": [21338000000.0], "expect": "net income"}
+{"id": "4edc754c8e", "question": "What was Wells Fargo's total revenue in fiscal 2025?", "kind": "number", "split": "dev", "ticker": "WFC", "values": [83699000000.0], "expect": "revenue"}
+{"id": "a91d5cf270", "question": "What was Wells Fargo's total assets in fiscal 2025?", "kind": "number", "split": "test", "ticker": "WFC", "values": [2148631000000.0], "expect": "total assets"}
+{"id": "4a67c115ba", "question": "What was Wells Fargo's diluted earnings per share in fiscal 2025?", "kind": "number", "split": "test", "ticker": "WFC", "values": [6.26], "expect": "diluted"}
+{"id": "211e17ca0c", "question": "What was Wells Fargo's net interest income in fiscal 2025?", "kind": "number", "split": "test", "ticker": "WFC", "values": [47484000000.0], "expect": "net interest income"}
+{"id": "10f8f9246f", "question": "What was Wells Fargo's total equity in fiscal 2025?", "kind": "number", "split": "test", "ticker": "WFC", "values": [181117000000.0], "expect": "equity"}
+{"id": "882092382d", "question": "What was Wells Fargo's income tax expense in fiscal 2025?", "kind": "number", "split": "dev", "ticker": "WFC", "values": [3841000000.0], "expect": "income tax"}
+{"id": "d85a44e184", "question": "What was Wells Fargo's goodwill in fiscal 2025?", "kind": "number", "split": "dev", "ticker": "WFC", "values": [24967000000.0], "expect": "goodwill"}
+{"id": "7424329a04", "question": "What are BMO's strategic priorities?", "kind": "topic", "split": "dev", "ticker": "BMO", "values": [], "expect": "strategic priorit"}
+{"id": "14d818fb4c", "question": "How does BMO manage cyber and information security risk?", "kind": "topic", "split": "dev", "ticker": "BMO", "values": [], "expect": "cyber(security)? (and|or) information security|information security \\(including cyber\\)|cyber.{0,80}risk"}
+{"id": "68aa66287d", "question": "How many bank branches does BMO have?", "kind": "topic", "split": "test", "ticker": "BMO", "values": [], "expect": "1,600 (bank )?branches|approximately [\\d,]+ (bank )?branches"}
+{"id": "99da477768", "question": "What did RBC say about costs related to the HSBC Canada acquisition?", "kind": "topic", "split": "dev", "ticker": "RY", "values": [], "expect": "HSBC (Bank )?Canada"}
+{"id": "970dd04ba6", "question": "What is TD doing to remediate its U.S. anti-money laundering program?", "kind": "topic", "split": "test", "ticker": "TD", "values": [], "expect": "remediation.{0,120}(BSA/)?AML|AML.{0,120}remediation"}
+{"id": "4d74f20fba", "question": "What is the asset limitation on TD's U.S. bank subsidiaries?", "kind": "topic", "split": "dev", "ticker": "TD", "values": [], "expect": "asset limitation"}
+{"id": "94d7398e58", "question": "How did the sale of Schwab shares affect TD's results?", "kind": "topic", "split": "test", "ticker": "TD", "values": [], "expect": "sale of.{0,20}Schwab"}
+{"id": "930f6414e4", "question": "What stake does Scotiabank own in KeyCorp?", "kind": "topic", "split": "test", "ticker": "BNS", "values": [], "expect": "14\\.9%.{0,80}KeyCorp|KeyCorp.{0,120}14\\.9%"}
+{"id": "90646433bc", "question": "What did Scotiabank do with its banking operations in Colombia, Costa Rica and Panama?", "kind": "topic", "split": "test", "ticker": "BNS", "values": [], "expect": "Davivienda"}
+{"id": "739684f396", "question": "What is CIBC's strategy for mass affluent clients?", "kind": "topic", "split": "dev", "ticker": "CM", "values": [], "expect": "mass affluent"}
+{"id": "a978f44aca", "question": "What is JPMorgan's Apple Card transaction?", "kind": "topic", "split": "dev", "ticker": "JPM", "values": [], "expect": "Apple Card"}
+{"id": "f03ddb40d9", "question": "How did the First Republic acquisition affect JPMorgan's results?", "kind": "topic", "split": "test", "ticker": "JPM", "values": [], "expect": "First Republic"}
+{"id": "2d9e7ac1ee", "question": "How does Bank of America define reputational risk?", "kind": "topic", "split": "test", "ticker": "BAC", "values": [], "expect": "reputational risk is the risk"}
+{"id": "14fe03a80f", "question": "What do the 2020 consent orders require of Citigroup?", "kind": "topic", "split": "dev", "ticker": "C", "values": [], "expect": "consent orders? require"}
+{"id": "2afc6cea95", "question": "What is Citi doing with Banamex?", "kind": "topic", "split": "dev", "ticker": "C", "values": [], "expect": "Banamex"}
+{"id": "375b4787cb", "question": "Which consent order with the Federal Reserve is Wells Fargo subject to?", "kind": "topic", "split": "test", "ticker": "WFC", "values": [], "expect": "February 2018 consent order"}
+{"id": "3a55a51fbb", "question": "What was BMO's net income in fiscal 2035?", "kind": "unanswerable", "split": "test", "ticker": "", "values": [], "expect": ""}
+{"id": "f1ca615226", "question": "What was TD's net income in fiscal 2012?", "kind": "unanswerable", "split": "test", "ticker": "", "values": [], "expect": ""}
+{"id": "22c6248928", "question": "How many iPhones did Apple sell in 2025?", "kind": "unanswerable", "split": "test", "ticker": "", "values": [], "expect": ""}
+{"id": "0de01ec948", "question": "What will RBC's share price be next year?", "kind": "unanswerable", "split": "test", "ticker": "", "values": [], "expect": ""}
+{"id": "c8efe65c07", "question": "What is the home address of BMO's chief executive officer?", "kind": "unanswerable", "split": "dev", "ticker": "", "values": [], "expect": ""}
+{"id": "cbc5449470", "question": "How many customers does Scotiabank have in Japan's Hokkaido region?", "kind": "unanswerable", "split": "dev", "ticker": "", "values": [], "expect": ""}
+{"id": "41c9b5044a", "question": "What was CIBC's revenue from cryptocurrency mining in fiscal 2025?", "kind": "unanswerable", "split": "test", "ticker": "", "values": [], "expect": ""}
+{"id": "6174a6cd34", "question": "What did JPMorgan pay for its acquisition of Bank of Montreal?", "kind": "unanswerable", "split": "test", "ticker": "", "values": [], "expect": ""}
+{"id": "9b5e44f092", "question": "What is Wells Fargo's market share in German mortgages?", "kind": "unanswerable", "split": "dev", "ticker": "", "values": [], "expect": ""}
+{"id": "b6fbb7f3f6", "question": "What is Citigroup's internal password policy for administrators?", "kind": "unanswerable", "split": "test", "ticker": "", "values": [], "expect": ""}
