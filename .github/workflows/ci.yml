@@ -1,0 +1,29 @@
+name: CI
+on:
+  push: {branches: [main]}
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11", cache: pip}
+      - run: pip install -e ".[dev]"
+      - run: ruff check src tests
+      - run: pytest
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker compose config --quiet
+      - run: docker build -t mrl .
+      # The image starts, connects to Qdrant and reports healthy with an empty index.
+      - run: |
+          docker network create mrl
+          docker run -d --network mrl --name qdrant qdrant/qdrant:v1.21.0
+          docker run -d --network mrl --name api -e QDRANT_URL=http://qdrant:6333 -p 8000:8000 --restart on-failure mrl
+          for i in $(seq 30); do curl -fs localhost:8000/health && exit 0; sleep 2; done
+          docker logs api; exit 1

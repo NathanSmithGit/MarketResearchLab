@@ -86,7 +86,8 @@ def test_chunks_carry_section_and_citation():
     table = next(c for c in chunks if c.kind == "table")
     assert table.section.endswith("> Capital Position")
     assert "| Net income | $9,389 | $8,725 |" in table.text
-    assert "Bank of Montreal 40-F (2026-10-31)" in table.embedding_text()
+    assert "Bank of Montreal (BMO) fiscal 2026\n" in table.embedding_text()
+    assert (table.fiscal_year, table.fiscal_period) == (2026, "FY")
     assert len({c.chunk_id for c in chunks}) == len(chunks)
     assert [c.chunk_id for c in ch.chunk_blocks(blocks(), META, "ex99.htm")] == \
         [c.chunk_id for c in chunks]  # stable across runs
@@ -124,3 +125,64 @@ def test_jsonl_round_trip(tmp_path):
     path = ch.write_jsonl(chunks, tmp_path / "c.jsonl")
     assert list(ch.read_jsonl(path)) == chunks
     assert json.loads(path.read_text(encoding="utf-8").splitlines()[0])["ticker"] == "BMO"
+
+
+def test_fiscal_period_follows_each_banks_year_end():
+    assert ch.fiscal_period("40-F", "2026-10-31") == (2026, "FY")
+    assert ch.fiscal_period("6-K", "2026-01-31") == (2026, "Q1")
+    assert ch.fiscal_period("6-K", "2026-07-31") == (2026, "Q3")
+    assert ch.fiscal_period("6-K", "2025-02-27") == (2025, "Q1")  # dated by filing day
+    assert ch.fiscal_period("10-Q", "2026-09-30") == (2026, "Q3")
+    assert ch.fiscal_period("10-K", "2025-12-31") == (2025, "FY")
+
+
+def test_table_parts_fit_the_embedding_model():
+    rows = [["Item", "2026", "2025"]] + [[f"Line {i}", "1,234,567", "(7,654,321)"] for i in range(200)]
+    assert all(ch.estimate_tokens(p) <= ch.MAX_TABLE_TOKENS + 5 for p in ch.split_table(rows))
+
+
+def _positioned(cells):
+    return "".join(f'<div style="position:absolute;left:{x}px;top:{y}px;font-size:10px;'
+                   f'{"font-weight:bold" if b else ""}">{t}</div>' for x, y, t, b in cells)
+
+
+def test_positioned_pdf_layout_rebuilt_into_table():
+    cells = [(0, 0, "CONSOLIDATED BALANCE SHEET", True), (0, 20, "(millions)", False),
+             (400, 20, "2026", False), (500, 20, "2025", False)]
+    for i in range(80):  # columns written out of order, as in real filings
+        y = 40 + i * 14
+        cells += [(500, y, f"{i},500", False), (0, y, f"Asset line {i}", False), (400, y, f"{i},000", False)]
+    html = f'<html><body><div style="position:relative;width:800px">{_positioned(cells)}</div></body></html>'
+    out = parse_html(html)
+    assert [b.text for b in out if b.kind == "heading"] == ["CONSOLIDATED BALANCE SHEET"]
+    table = next(b for b in out if b.kind == "table")
+    assert table.rows[0] == ["(millions)", "2026", "2025"]
+    assert table.rows[8] == ["Asset line 7", "7,000", "7,500"]
+
+
+def test_us_legal_exhibits_skipped(tmp_path):
+    words = "<p>" + "word " * 900 + "</p>"
+    (tmp_path / "main.htm").write_text(f"<html><body>{words}</body></html>")
+    (tmp_path / "charter.htm").write_text(f"<html><body>{words}</body></html>")
+    (tmp_path / "annual.htm").write_text(
+        f"<html><body>{words}<ix:nonFraction>1</ix:nonFraction></body></html>")
+    meta = {**META, "form": "10-K", "primary_document": "main.htm",
+            "documents": ["main.htm", "charter.htm", "annual.htm"]}
+    (tmp_path / "metadata.json").write_text(json.dumps(meta))
+    assert {c.document for c in ch.chunk_filing(tmp_path)} == {"main.htm", "annual.htm"}
+
+
+def test_decorative_positioned_divs_do_not_trigger_layout_reader():
+    decoration = _positioned([(0, i, "", False) for i in range(300)])
+    body = "".join(f"<p>{chr(65 + i) * 9} deposits and loans grew.</p>" for i in range(20))
+    out = parse_html(f"<html><body>{decoration}{body}</body></html>")
+    assert sum("deposits and loans" in b.text for b in out) == 20
+
+
+def test_table_parts_keep_the_subheading_their_rows_belong_to():
+    line = [["Net income", "1,234,567", "7,654,321"]]
+    rows = [["Item", "2026", "2025"], ["Reported Results"], *line * 20, ["Adjusted Results"], *line * 60]
+    parts = ch.split_table(rows)
+    assert len(parts) > 2
+    for part in parts[2:]:
+        assert part.splitlines()[:2] == ["| Item | 2026 | 2025 |", "| Adjusted Results |"]

@@ -1,0 +1,2204 @@
+{
+ "split": "test",
+ "model": "ollama/qwen3:4b-instruct",
+ "summary": {
+  "questions": 128,
+  "number_accuracy": 0.8672566371681416,
+  "number_wrong": 0.11504424778761062,
+  "number_refused": 0.017699115044247787,
+  "topic_grounded": 0.875,
+  "unanswerable_refused": 1.0,
+  "figures_checked": 145,
+  "figures_not_in_cited_passage": 0.006896551724137931,
+  "wrong_answers_flagged": 1.0,
+  "seconds_per_question": 3.1733924382812404
+ },
+ "answers": [
+  {
+   "question": {
+    "id": "fea1a76334",
+    "question": "What was BMO's net income in fiscal 2024?",
+    "kind": "number",
+    "split": "test",
+    "ticker": "BMO",
+    "values": [
+     7327000000.0
+    ],
+    "expect": "net income"
+   },
+   "verdict": "correct",
+   "retrieved": true,
+   "text": "BMO's net income in fiscal 2024 was $7,327 million [5].",
+   "warnings": []
+  },
+  {
+   "question": {
+    "id": "4f317d954b",
+    "question": "What was BMO's total revenue in fiscal 2024?",
+    "kind": "number",
+    "split": "test",
+    "ticker": "BMO",
+    "values": [
+     32795000000.0
+    ],
+    "expect": "revenue"
+   },
+   "verdict": "correct",
+   "retrieved": true,
+   "text": "BMO's total revenue in fiscal 2024 was $32,795 million [3].",
+   "warnings": []
+  },
+  {
+   "question": {
+    "id": "b8ee574f68",
+    "question": "What was BMO's net interest income in fiscal 2024?",
+    "kind": "number",
+    "split": "test",
+    "ticker": "BMO",
+    "values": [
+     19468000000.0
+    ],
+    "expect": "net interest income"
+   },
+   "verdict": "correct",
+   "retrieved": true,
+   "text": "BMO's net interest income in fiscal 2024 was $19,468 million [1].",
+   "warnings": []
+  },
+  {
+   "question": {
+    "id": "2838b8c097",
+    "question": "What was BMO's income tax expense in fiscal 2024?",
+    "kind": "number",
+    "split": "test",
+    "ticker": "BMO",
+    "values": [
+     2208000000.0
+    ],
+    "expect": "income tax"
+   },
+   "verdict": "wrong",
+   "retrieved": true,
+   "text": "BMO's income tax expense in fiscal 2024 was $3,478 million [3].",
+   "warnings": [
+    "Doesn't match the income tax expense the bank reported: $2,208 million"
+   ]
+  },
+  {
+   "question": {
+    "id": "799204ae38",
+    "question": "What was BMO's goodwill in fiscal 2024?",
+    "kind": "number",
+    "split": "test",
+    "ticker": "BMO",
+    "values": [
+     16774000000.0
+    ],
+    "expect": "goodwill"
+   },
+   "verdict": "correct",
+   "retrieved": true,
+   "text": "BMO's total goodwill at October 31, 2024, was $16,774 million [3]. This figure represents the consolidated goodwill across all business segments as of the fiscal 2024 year-end [3]. The goodwill includes the acquisition of Bank of the West, which contributed $10,582 million in goodwill [8]. The total goodwill is composed of personal and commercial banking, wealth management, and capital markets segments, with the total balance at October 31, 2024, being $16,774 million [3].",
+   "warnings": []
+  },
+  {
+   "question": {
+    "id": "8038321e11",
+    "question": "What was BMO's net income in fiscal 2025?",
+    "kind": "number",
+    "split": "test",
+    "ticker": "BMO",
+    "values": [
+     8725000000.0
+    ],
+    "expect": "net income"
+   },
+   "verdict": "correct",
+   "retrieved": true,
+   "text": "BMO's net income in fiscal 2025 was $8,725 million [2].",
+   "warnings": []
+  },
+  {
+   "question": {
+    "id": "0a928427ef",
+    "question": "What was BMO's total revenue in fiscal 2025?",
+    "kind": "number",
+    "split": "test",
+    "ticker": "BMO",
+    "values": [
+     36274000000.0
+    ],
+    "expect": "revenue"
+   },
+   "verdict": "correct",
+   "retrieved": true,
+   "text": "BMO's total revenue in fiscal 2025 was $36,274 million [1].",
+   "warnings": []
+  },
+  {
+   "question": {
+    "id": "e928ca4680",
+    "question": "What was BMO's total assets in fiscal 2025?",
+    "kind": "number",
+    "split": "test",
+    "ticker": "BMO",
+    "values": [
+     1476802000000.0
+    ],
+    "expect": "total assets"
+   },
+   "verdict": "correct",
+   "retrieved": true,
+   "text": "BMO's total assets in fiscal 2025 were $1,476,802 million [4].",
+   "warnings": []
+  },
+  {
+   "question": {
+    "id": "b7144d1d1a",
+    "question": "What was BMO's diluted earnings per share in fiscal 2025?",
+    "kind": "number",
+    "split": "test",
+    "ticker": "BMO",
+    "values": [
+     11.44
+    ],
+    "expect": "diluted"
+   },
+   "verdict": "correct",
+   "retrieved": true,
+   "text": "BMO's diluted earnings per share in fiscal 2025 was $11.44 [3].",
+   "warnings": []
+  },
+  {
+   "question": {
+    "id": "594d940497",
+    "question": "What was BMO's net interest income in fiscal 2025?",
+    "kind": "number",
+    "split": "test",
+    "ticker": "BMO",
+    "values": [
+     21487000000.0
+    ],
+    "expect": "net interest income"
+   },
+   "verdict": "correct",
+   "retrieved": true,
+   "text": "BMO's net interest income in fiscal 2025 was $21,487 million [1].",
+   "warnings": []
+  },
+  {
+   "question": {
+    "id": "3817306320",
+    "question": "What was BMO's total equity in fiscal 2025?",
+    "kind": "number",
+    "split": "test",
+    "ticker": "BMO",
+    "values": [
+     88100000000.0
+    ],
+    "expect": "equity"
+   },
+   "verdict": "correct",
+   "retrieved": true,
+   "text": "BMO's total equity in fiscal 2025 was $88,100 million [1]. This figure is consistent with the total equity reported in the Consolidated Balance Sheet as of October 31, 2025 [2]. The amount is also confirmed in the Financial Condition Review section, which states that total equity increased $3.8 billion from 2024 to 2025 [8].",
+   "warnings": []
+  },
+  {
+   "question": {
+    "id": "37ab3e394f",
+    "question": "What was BMO's goodwill in fiscal 2025?",
+    "kind": "number",
+    "split": "test",
+    "ticker": "BMO",
+    "values": [
+     16797000000.0
+    ],
+    "expect": "goodwill"
+   },
+   "verdict": "correct",
+   "retrieved": true,
+   "text": "BMO's total goodwill at October 31, 2025, was $16,797 million [1].",
+   "warnings": []
+  },
+  {
+   "question": {
+    "id": "b3212b1e87",
+    "question": "What was BMO's net income in fiscal 2026?",
+    "kind": "number",
+    "split": "test",
+    "ticker": "BMO",
+    "values": [
+     9389000000.0
+    ],
+    "expect": "net income"
+   },
+   "verdict": "correct",
+   "retrieved": true,
+   "text": "BMO's net income in fiscal 2026 was $9,389 million [2].",
+   "warnings": []
+  },
+  {
+   "question": {
+    "id": "f3074f4574",
+    "question": "What was BMO's total revenue in fiscal 2026?",
+    "kind": "number",
+    "split": "test",
+    "ticker": "BMO",
+    "values": [
+     38957000000.0
+    ],
+    "expect": "revenue"
+   },
+   "verdict": "correct",
+   "retrieved": true,
+   "text": "BMO's total revenue in fiscal 2026 was $38,957 million [1].",
+   "warnings": []
+  },
+  {
+   "question": {
+    "id": "54afc09a06",
+    "question": "What was BMO's total assets in fiscal 2026?",
+    "kind": "number",
+    "split": "test",
+    "ticker": "BMO",
+    "values": [
+     1529062000000.0
+    ],
+    "expect": "total assets"
+   },
+   "verdict": "correct",
+   "retrieved": true,
+   "text": "BMO's total assets in fiscal 2026 were $1,529.1 billion [4].",
+   "warnings": []
+  },
+  {
+   "question": {
+    "id": "d98b9fa224",
+    "question": "What was BMO's diluted earnings per share in fiscal 2026?",
+    "kind": "number",
+    "split": "test",
+    "ticker": "BMO",
+    "values": [
+     12.7
+    ],
+    "expect": "diluted"
+   },
+   "verdict": "correct",
+   "retrieved": true,
+   "text": "BMO's diluted earnings per share in fiscal 2026 was $12.70 [6].",
+   "warnings": []
+  },
+  {
+   "question": {
+    "id": "1e7baa31ee",
+    "question": "What was BMO's net interest income in fiscal 2026?",
+    "kind": "number",
+    "split": "test",
+    "ticker": "BMO",
+    "values": [
+     22296000000.0
+    ],
+    "expect": "net interest income"
+   },
+   "verdict": "correct",
+   "retrieved": true,
+   "text": "BMO's net interest income in fiscal 2026 was $22,296 million [1].",
+   "warnings": []
+  },
+  {
+   "question": {
+    "id": "c036a8a2d0",
+    "question": "What was BMO's total equity in fiscal 2026?",
+    "kind": "number",
+    "split": "test",
+    "ticker": "BMO",
+    "values": [
+     86462000000.0
+    ],
+    "expect": "equity"
+   },
+   "verdict": "correct",
+   "retrieved": true,
+   "text": "BMO's total equity in fiscal 2026 was $86,462 million [1].",
+   "warnings": []
+  },
+  {
+   "question": {
+    "id": "addb5490c5",
+    "question": "What was BMO's income tax expense in fiscal 2026?",
+    "kind": "number",
+    "split": "test",
+    "ticker": "BMO",
+    "values": [
+     3328000000.0
+    ],
+    "expect": "income tax"
+   },
+   "verdict": "correct",
+   "retrieved": true,
+   "text": "BMO's income tax expense in fiscal 2026 was $3,328 million [3]. This figure is the provision for income taxes reported in the Consolidated Statement of Income for the year ended October 31, 2026 [3]. The amount is in Canadian dollars, in millions [3].",
+   "warnings": []
+  },
+  {
+   "question": {
+    "id": "16bb2c9f62",
+    "question": "What was RBC's total revenue in fiscal 2024?",
+    "kind": "number",
+    "split": "test",
+    "ticker": "RY",
+    "values": [
+     57344000000.0
+    ],
+    "expect": "revenue"
+   },
+   "verdict": "correct",
+   "retrieved": true,
+   "text": "RBC's total revenue in fiscal 2024 was $57,344 million [1].",
+   "warnings": []
+  },
+  {
+   "question": {
+    "id": "fbb3620bea",
+    "question": "What was RBC's total assets in fiscal 2024?",
+    "kind": "number",
+    "split": "test",
+    "ticker": "RY",
+    "values": [
+     2171582000000.0
+    ],
+    "expect": "total assets"
+   },
+   "verdict": "correct",
+   "retrieved": true,
+   "text": "RBC's total assets in fiscal 2024 were $2,171,582 million [1].",
+   "warnings": []
+  },
+  {
+   "question": {
+    "id": "159e9ca206",
+    "question": "What was RBC's total equity in fiscal 2024?",
+    "kind": "number",
+    "split": "test",
+    "ticker": "RY",
+    "values": [
+     127192000000.0
+    ],
+    "expect": "equity"
+   },
+   "verdict": "correct",
+   "retrieved": true,
+   "text": "RBC's total equity in fiscal 2024 was $127,192 million [7].",
+   "warnings": []
+  },
+  {
+   "question": {
+    "id": "4e4c4be5fd",
+    "question": "What was RBC's income tax expense in fiscal 2024?",
+    "kind": "number",
+    "split": "test",
+    "ticker": "RY",
+    "values": [
+     3622000000.0
+    ],
+    "expect": "income tax"
+   },
+   "verdict": "wrong",
+   "retrieved": true,
+   "text": "Income tax expense in fiscal 2024 was $5,123 million [4]. This amount includes both current and deferred tax expenses as presented in the Consolidated Statements of Income [4]. The total income and other tax expense for the year ended October 31, 2024, was $5 billion [2].",
+   "warnings": [
+    "Doesn't match the income tax expense the bank reported: $3,622 million"
+   ]
+  },
+  {
+   "question": {
+    "id": "421a9f5c58",
+    "question": "What was RBC's net income in fiscal 2025?",
+    "kind": "number",
+    "split": "test",
+    "ticker": "RY",
+    "values": [
+     20369000000.0
+    ],
+    "expect": "net income"
+   },
+   "verdict": "correct",
+   "retrieved": true,
+   "text": "RBC's net income in fiscal 2025 was $20,369 million [1].",
+   "warnings": []
+  },
+  {
+   "question": {
+    "id": "a555491090",
+    "question": "What was RBC's total revenue in fiscal 2025?",
+    "kind": "number",
+    "split": "test",
+    "ticker": "RY",
+    "values": [
+     66605000000.0
+    ],
+    "expect": "revenue"
+   },
+   "verdict": "correct",
+   "retrieved": true,
+   "text": "RBC's total revenue in fiscal 2025 was $66,605 million [1].",
+   "warnings": []
+  },
+  {
+   "question": {
+    "id": "7a03905cc2",
+    "question": "What was RBC's total assets in fiscal 2025?",
+    "kind": "number",
+    "split": "test",
+    "ticker": "RY",
+    "values": [
+     2325006000000.0
+    ],
+    "expect": "total assets"
+   },
+   "verdict": "correct",
+   "retrieved": true,
+   "text": "RBC's total assets in fiscal 2025 were $2,325,006 million [2].",
+   "warnings": []
+  },
+  {
+   "question": {
+    "id": "c3c9207c29",
+    "question": "What was RBC's net income in fiscal 2026?",
+    "kind": "number",
+    "split": "test",
+    "ticker": "RY",
+    "values": [
+     23103000000.0
+    ],
+    "expect": "net income"
+   },
+   "verdict": "correct",
+   "retrieved": true,
+   "text": "RBC's net income in fiscal 2026 was $23,103 million [1].",
+   "warnings": []
+  },
+  {
+   "question": {
+    "id": "755f6efc3c",
+    "question": "What was RBC's total revenue in fiscal 2026?",
+    "kind": "number",
+    "split": "test",
+    "ticker": "RY",
+    "values": [
+     72196000000.0
+    ],
+    "expect": "revenue"
+   },
+   "verdict": "correct",
+   "retrieved": true,
+   "text": "RBC's total revenue in fiscal 2026 was $72,196 million [1].",
+   "warnings": []
+  },
+  {
+   "question": {
+    "id": "ccdea2b63f",
+    "question": "What was RBC's total assets in fiscal 2026?",
+    "kind": "number",
+    "split": "test",
+    "ticker": "RY",
+    "values": [
+     2582924000000.0
+    ],
+    "expect": "total assets"
+   },
+   "verdict": "correct",
+   "retrieved": true,
+   "text": "RBC's total assets in fiscal 2026 were $2,582,924 million [2].",
+   "warnings": []
+  },
+  {
+   "question": {
+    "id": "1e6f658f20",
+    "question": "What was RBC's diluted earnings per share in fiscal 2026?",
+    "kind": "number",
+    "split": "test",
+    "ticker": "RY",
+    "values": [
+     16.18
+    ],
+    "expect": "diluted"
+   },
+   "verdict": "correct",
+   "retrieved": true,
+   "text": "RBC's diluted earnings per share in fiscal 2026 was $16.18 [2].",
+   "warnings": []
+  },
+  {
+   "question": {
+    "id": "c3e6d476db",
+    "question": "What was RBC's total equity in fiscal 2026?",
+    "kind": "number",
+    "split": "test",
+    "ticker": "RY",
+    "values": [
+     146070000000.0
+    ],
+    "expect": "equity"
+   },
+   "verdict": "correct",
+   "retrieved": true,
+   "text": "RBC's total equity in fiscal 2026 was $146,070 million [6].",
+   "warnings": []
+  },
+  {
+   "question": {
+    "id": "706fa56bec",
+    "question": "What was RBC's goodwill in fiscal 2026?",
+    "kind": "number",
+    "split": "test",
+    "ticker": "RY",
+    "values": [
+     19424000000.0
+    ],
+    "expect": "goodwill"
+   },
+   "verdict": "correct",
+   "retrieved": true,
+   "text": "RBC's goodwill in fiscal 2026 was $19,424 million [3].",
+   "warnings": []
+  },
+  {
+   "question": {
+    "id": "63b586ab20",
+    "question": "What was TD's total revenue in fiscal 2024?",
+    "kind": "number",
+    "split": "test",
+    "ticker": "TD",
+    "values": [
+     57223000000.0
+    ],
+    "expect": "revenue"
+   },
+   "verdict": "correct",
+   "retrieved": true,
+   "text": "TD's total revenue in fiscal 2024 was $57,223 million [4].",
+   "warnings": []
+  },
+  {
+   "question": {
+    "id": "c878a77875",
+    "question": "What was TD's diluted earnings per share in fiscal 2024?",
+    "kind": "number",
+    "split": "test",
+    "ticker": "TD",
+    "values": [
+     4.72
+    ],
+    "expect": "diluted"
+   },
+   "verdict": "correct",
+   "retrieved": true,
+   "text": "TD's diluted earnings per share in fiscal 2024 was $4.72 [1].",
+   "warnings": []
+  },
+  {
+   "question": {
+    "id": "b33e56180c",
+    "question": "What was TD's goodwill in fiscal 2024?",
+    "kind": "number",
+    "split": "test",
+    "ticker": "TD",
+    "values": [
+     18851000000.0
+    ],
+    "expect": "goodwill"
+   },
+   "verdict": "correct",
+   "retrieved": true,
+   "text": "TD's goodwill in fiscal 2024 was $18,851 million [1].",
+   "warnings": []
+  },
+  {
+   "question": {
+    "id": "18b3564c8d",
+    "question": "What was TD's net income in fiscal 2025?",
+    "kind": "number",
+    "split": "test",
+    "ticker": "TD",
+    "values": [
+     20538000000.0
+    ],
+    "expect": "net income"
+   },
+   "verdict": "wrong",
+   "retrieved": false,
+   "text": "Net income available to common shareholders for Toronto Dominion Bank in fiscal 2025 was $19,973 million [4]. This figure represents the reported net income available to common shareholders [4].",
+   "warnings": [
+    "Doesn't match the net income the bank reported: $20,538 million"
+   ]
+  },
+  {
+   "question": {
+    "id": "b9a2a83e0e",
+    "question": "What was TD's diluted earnings per share in fiscal 2025?",
+    "kind": "number",
+    "split": "test",
+    "ticker": "TD",
+    "values": [
+     11.56
+    ],
+    "expect": "diluted"
+   },
+   "verdict": "correct",
+   "retrieved": true,
+   "text": "TD's diluted earnings per share in fiscal 2025 was $11.56 [1].",
+   "warnings": []
+  },
+  {
+   "question": {
+    "id": "7a9373a498",
+    "question": "What was TD's total equity in fiscal 2025?",
+    "kind": "number",
+    "split": "test",
+    "ticker": "TD",
+    "values": [
+     127827000000.0
+    ],
+    "expect": "equity"
+   },
+   "verdict": "correct",
+   "retrieved": true,
+   "text": "TD's total equity in fiscal 2025 was $127,827 million [1].",
+   "warnings": []
+  },
+  {
+   "question": {
+    "id": "b4b1cf8cab",
+    "question": "What was TD's goodwill in fiscal 2025?",
+    "kind": "number",
+    "split": "test",
+    "ticker": "TD",
+    "values": [
+     18980000000.0
+    ],
+    "expect": "goodwill"
+   },
+   "verdict": "correct",
+   "retrieved": true,
+   "text": "TD's goodwill in fiscal 2025 was $18,980 million [1].",
+   "warnings": []
+  },
+  {
+   "question": {
+    "id": "4a4616eb42",
+    "question": "What was TD's net income in fiscal 2026?",
+    "kind": "number",
+    "split": "test",
+    "ticker": "TD",
+    "values": [
+     17112000000.0
+    ],
+    "expect": "net income"
+   },
+   "verdict": "wrong",
+   "retrieved": false,
+   "text": "Net income available to common shareholders for Toronto Dominion Bank in fiscal 2026 was $16,492 million [1]. This figure represents the reported net income available to common shareholders for the full bank [6].",
+   "warnings": [
+    "Not found in the cited passage: $16,492 million",
+    "Doesn't match the net income the bank reported: $17,112 million"
+   ]
+  },
+  {
+   "question": {
+    "id": "95397bc789",
+    "question": "What was TD's total revenue in fiscal 2026?",
+    "kind": "number",
+    "split": "test",
+    "ticker": "TD",
+    "values": [
+     66010000000.0
+    ],
+    "expect": "revenue"
+   },
+   "verdict": "correct",
+   "retrieved": true,
+   "text": "TD's total revenue in fiscal 2026 was $66,010 million [3].",
+   "warnings": []
+  },
+  {
+   "question": {
+    "id": "cb29c39e20",
+    "question": "What was TD's diluted earnings per share in fiscal 2026?",
+    "kind": "number",
+    "split": "test",
+    "ticker": "TD",
+    "values": [
+     9.94
+    ],
+    "expect": "diluted"
+   },
+   "verdict": "correct",
+   "retrieved": true,
+   "text": "TD's diluted earnings per share in fiscal 2026 was $9.94 [1].",
+   "warnings": []
+  },
+  {
+   "question": {
+    "id": "d875622f79",
+    "question": "What was TD's total equity in fiscal 2026?",
+    "kind": "number",
+    "split": "test",
+    "ticker": "TD",
+    "values": [
+     125173000000.0
+    ],
+    "expect": "equity"
+   },
+   "verdict": "correct",
+   "retrieved": true,
+   "text": "TD's total equity in fiscal 2026 was $125,173 million [1].",
+   "warnings": []
+  },
+  {
+   "question": {
+    "id": "5f1f4214d1",
+    "question": "What was TD's goodwill in fiscal 2026?",
+    "kind": "number",
+    "split": "test",
+    "ticker": "TD",
+    "values": [
+     18908000000.0
+    ],
+    "expect": "goodwill"
+   },
+   "verdict": "correct",
+   "retrieved": true,
+   "text": "TD's goodwill as at October 31, 2026 was $18,908 million [1].",
+   "warnings": []
+  },
+  {
+   "question": {
+    "id": "69a38ef83d",
+    "question": "What was Scotiabank's total revenue in fiscal 2024?",
+    "kind": "number",
+    "split": "test",
+    "ticker": "BNS",
+    "values": [
+     33670000000.0
+    ],
+    "expect": "revenue"
+   },
+   "verdict": "correct",
+   "retrieved": true,
+   "text": "Scotiabank's total revenue in fiscal 2024 was $33,670 million [1].",
+   "warnings": []
+  },
+  {
+   "question": {
+    "id": "28b5711f03",
+    "question": "What was Scotiabank's total assets in fiscal 2024?",
+    "kind": "number",
+    "split": "test",
+    "ticker": "BNS",
+    "values": [
+     1412027000000.0
+    ],
+    "expect": "total assets"
+   },
+   "verdict": "correct",
+   "retrieved": true,
+   "text": "Scotiabank's total assets in fiscal 2024 were $1,412,027 million [3].",
+   "warnings": []
+  },
+  {
+   "question": {
+    "id": "1085c7fb7f",
+    "question": "What was Scotiabank's diluted earnings per share in fiscal 2024?",
+    "kind": "number",
+    "split": "test",
+    "ticker": "BNS",
+    "values": [
+     5.87
+    ],
+    "expect": "diluted"
+   },
+   "verdict": "correct",
+   "retrieved": true,
+   "text": "Diluted earnings per share for Scotiabank in fiscal 2024 was $5.87 [1].",
+   "warnings": []
+  },
+  {
+   "question": {
+    "id": "8e49430647",
+    "question": "What was Scotiabank's net interest income in fiscal 2024?",
+    "kind": "number",
+    "split": "test",
+    "ticker": "BNS",
+    "values": [
+     19252000000.0
+    ],
+    "expect": "net interest income"
+   },
+   "verdict": "wrong",
+   "retrieved": true,
+   "text": "Scotiabank's net interest income in fiscal 2024 was $10,842 million [2].",
+   "warnings": [
+    "Doesn't match the net interest income the bank reported: $19,252 million"
+   ]
+  },
+  {
+   "question": {
+    "id": "80a78f4b89",
+    "question": "What was Scotiabank's total equity in fiscal 2024?",
+    "kind": "number",
+    "split": "test",
+    "ticker": "BNS",
+    "values": [
+     84076000000.0
+    ],
+    "expect": "equity"
+   },
+   "verdict": "correct",
+   "retrieved": true,
+   "text": "Scotiabank's total equity in fiscal 2024 was $84,076 million [1].",
+   "warnings": []
+  },
+  {
+   "question": {
+    "id": "491503ffac",
+    "question": "What was Scotiabank's income tax expense in fiscal 2024?",
+    "kind": "number",
+    "split": "test",
+    "ticker": "BNS",
+    "values": [
+     2032000000.0
+    ],
+    "expect": "income tax"
+   },
+   "verdict": "correct",
+   "retrieved": true,
+   "text": "Scotiabank's income tax expense in fiscal 2024 was $2,032 million [1].",
+   "warnings": []
+  },
+  {
+   "question": {
+    "id": "212cdb1c05",
+    "question": "What was Scotiabank's goodwill in fiscal 2024?",
+    "kind": "number",
+    "split": "test",
+    "ticker": "BNS",
+    "values": [
+     8961000000.0
+    ],
+    "expect": "goodwill"
+   },
+   "verdict": "refused",
+   "retrieved": true,
+   "text": "I can't answer that from the filings I have.",
+   "warnings": []
+  },
+  {
+   "question": {
+    "id": "37b2940da1",
+    "question": "What was Scotiabank's net income in fiscal 2025?",
+    "kind": "number",
+    "split": "test",
+    "ticker": "BNS",
+    "values": [
+     7758000000.0
+    ],
+    "expect": "net income"
+   },
+   "verdict": "refused",
+   "retrieved": true,
+   "text": "I can't answer that from the filings I have.",
+   "warnings": []
+  },
+  {
+   "question": {
+    "id": "57430e8c19",
+    "question": "What was Scotiabank's diluted earnings per share in fiscal 2025?",
+    "kind": "number",
+    "split": "test",
+    "ticker": "BNS",
+    "values": [
+     5.67
+    ],
+    "expect": "diluted"
+   },
+   "verdict": "correct",
+   "retrieved": true,
+   "text": "Scotiabank's diluted earnings per share in fiscal 2025 was $5.67 [1].",
+   "warnings": []
+  },
+  {
+   "question": {
+    "id": "ff367046d2",
+    "question": "What was Scotiabank's net interest income in fiscal 2025?",
+    "kind": "number",
+    "split": "test",
+    "ticker": "BNS",
+    "values": [
+     21522000000.0
+    ],
+    "expect": "net interest income"
+   },
+   "verdict": "correct",
+   "retrieved": true,
+   "text": "Scotiabank's net interest income in fiscal 2025 was $21,522 million [4].",
+   "warnings": []
+  },
+  {
+   "question": {
+    "id": "d9f8bb8f54",
+    "question": "What was Scotiabank's income tax expense in fiscal 2025?",
+    "kind": "number",
+    "split": "test",
+    "ticker": "BNS",
+    "values": [
+     2751000000.0
+    ],
+    "expect": "income tax"
+   },
+   "verdict": "correct",
+   "retrieved": true,
+   "text": "Scotiabank's income tax expense in fiscal 2025 was $2,751 million [1].",
+   "warnings": []
+  },
+  {
+   "question": {
+    "id": "83712606ff",
+    "question": "What was Scotiabank's net income in fiscal 2026?",
+    "kind": "number",
+    "split": "test",
+    "ticker": "BNS",
+    "values": [
+     10662000000.0
+    ],
+    "expect": "net income"
+   },
+   "verdict": "correct",
+   "retrieved": true,
+   "text": "Scotiabank's net income in fiscal 2026 was $10,662 million [3].",
+   "warnings": []
+  },
+  {
+   "question": {
+    "id": "b0dd89255a",
+    "question": "What was Scotiabank's total revenue in fiscal 2026?",
+    "kind": "number",
+    "split": "test",
+    "ticker": "BNS",
+    "values": [
+     40190000000.0
+    ],
+    "expect": "revenue"
+   },
+   "verdict": "correct",
+   "retrieved": true,
+   "text": "Scotiabank's total revenue in fiscal 2026 was $40,190 million [1].",
+   "warnings": []
+  },
+  {
+   "question": {
+    "id": "7f41daa5a4",
+    "question": "What was Scotiabank's total assets in fiscal 2026?",
+    "kind": "number",
+    "split": "test",
+    "ticker": "BNS",
+    "values": [
+     1543767000000.0
+    ],
+    "expect": "total assets"
+   },
+   "verdict": "correct",
+   "retrieved": true,
+   "text": "Scotiabank's total assets in fiscal 2026 were $1,543,767 million [1].",
+   "warnings": []
+  },
+  {
+   "question": {
+    "id": "af3e1f54df",
+    "question": "What was Scotiabank's diluted earnings per share in fiscal 2026?",
+    "kind": "number",
+    "split": "test",
+    "ticker": "BNS",
+    "values": [
+     8.14
+    ],
+    "expect": "diluted"
+   },
+   "verdict": "correct",
+   "retrieved": true,
+   "text": "Scotiabank's diluted earnings per share in fiscal 2026 was $8.14 [1].",
+   "warnings": []
+  },
+  {
+   "question": {
+    "id": "1bbff8bdfc",
+    "question": "What was Scotiabank's net interest income in fiscal 2026?",
+    "kind": "number",
+    "split": "test",
+    "ticker": "BNS",
+    "values": [
+     22742000000.0
+    ],
+    "expect": "net interest income"
+   },
+   "verdict": "correct",
+   "retrieved": true,
+   "text": "Scotiabank's net interest income in fiscal 2026 was $22,742 million [5].",
+   "warnings": []
+  },
+  {
+   "question": {
+    "id": "8e94be4126",
+    "question": "What was Scotiabank's total equity in fiscal 2026?",
+    "kind": "number",
+    "split": "test",
+    "ticker": "BNS",
+    "values": [
+     87823000000.0
+    ],
+    "expect": "equity"
+   },
+   "verdict": "correct",
+   "retrieved": true,
+   "text": "Scotiabank's total equity in fiscal 2026 was $87,823 million [1].",
+   "warnings": []
+  },
+  {
+   "question": {
+    "id": "71ce72a4cb",
+    "question": "What was Scotiabank's income tax expense in fiscal 2026?",
+    "kind": "number",
+    "split": "test",
+    "ticker": "BNS",
+    "values": [
+     3455000000.0
+    ],
+    "expect": "income tax"
+   },
+   "verdict": "correct",
+   "retrieved": true,
+   "text": "Scotiabank's income tax expense in fiscal 2026 was $3,455 million [2].",
+   "warnings": []
+  },
+  {
+   "question": {
+    "id": "99ad29cc7e",
+    "question": "What was Scotiabank's goodwill in fiscal 2026?",
+    "kind": "number",
+    "split": "test",
+    "ticker": "BNS",
+    "values": [
+     8503000000.0
+    ],
+    "expect": "goodwill"
+   },
+   "verdict": "correct",
+   "retrieved": true,
+   "text": "Scotiabank's goodwill in fiscal 2026 was $8,503 million [1]. This figure represents the total goodwill as at October 31, 2026, for the entire bank.",
+   "warnings": []
+  },
+  {
+   "question": {
+    "id": "b2ec78a7b9",
+    "question": "What was CIBC's net interest income in fiscal 2024?",
+    "kind": "number",
+    "split": "test",
+    "ticker": "CM",
+    "values": [
+     13695000000.0
+    ],
+    "expect": "net interest income"
+   },
+   "verdict": "correct",
+   "retrieved": true,
+   "text": "CIBC's net interest income in fiscal 2024 was $13,695 million [1].",
+   "warnings": []
+  },
+  {
+   "question": {
+    "id": "9ed43db3a4",
+    "question": "What was CIBC's total equity in fiscal 2024?",
+    "kind": "number",
+    "split": "test",
+    "ticker": "CM",
+    "values": [
+     59007000000.0
+    ],
+    "expect": "equity"
+   },
+   "verdict": "correct",
+   "retrieved": true,
+   "text": "CIBC's total equity in fiscal 2024 was $59,007 million [1].",
+   "warnings": []
+  },
+  {
+   "question": {
+    "id": "35e2aa293b",
+    "question": "What was CIBC's income tax expense in fiscal 2024?",
+    "kind": "number",
+    "split": "test",
+    "ticker": "CM",
+    "values": [
+     2012000000.0
+    ],
+    "expect": "income tax"
+   },
+   "verdict": "correct",
+   "retrieved": true,
+   "text": "CIBC's income tax expense in fiscal 2024 was $2,012 million [1]. This figure is derived from the consolidated statement of income under the provision for (reversal of) deferred income taxes, which totals $2,012 million for the year ended October 31, 2024 [1]. The amount is consistent with the reported income tax expense in the financial performance overview, which states that income tax expense was $2,012 million, up $78 million from 2023 [6].",
+   "warnings": []
+  },
+  {
+   "question": {
+    "id": "9609682893",
+    "question": "What was CIBC's goodwill in fiscal 2024?",
+    "kind": "number",
+    "split": "test",
+    "ticker": "CM",
+    "values": [
+     5443000000.0
+    ],
+    "expect": "goodwill"
+   },
+   "verdict": "correct",
+   "retrieved": true,
+   "text": "CIBC's goodwill in fiscal 2024 was $5,443 million [1].",
+   "warnings": []
+  },
+  {
+   "question": {
+    "id": "f4ff3ae415",
+    "question": "What was CIBC's net income in fiscal 2025?",
+    "kind": "number",
+    "split": "test",
+    "ticker": "CM",
+    "values": [
+     8454000000.0
+    ],
+    "expect": "net income"
+   },
+   "verdict": "correct",
+   "retrieved": true,
+   "text": "CIBC's net income in fiscal 2025 was $8,454 million [1].",
+   "warnings": []
+  },
+  {
+   "question": {
+    "id": "87daad5170",
+    "question": "What was CIBC's total revenue in fiscal 2025?",
+    "kind": "number",
+    "split": "test",
+    "ticker": "CM",
+    "values": [
+     29133000000.0
+    ],
+    "expect": "revenue"
+   },
+   "verdict": "correct",
+   "retrieved": true,
+   "text": "CIBC's total revenue in fiscal 2025 was $29,133 million [1].",
+   "warnings": []
+  },
+  {
+   "question": {
+    "id": "5b96d83567",
+    "question": "What was CIBC's total assets in fiscal 2025?",
+    "kind": "number",
+    "split": "test",
+    "ticker": "CM",
+    "values": [
+     1116938000000.0
+    ],
+    "expect": "total assets"
+   },
+   "verdict": "correct",
+   "retrieved": true,
+   "text": "CIBC's total assets in fiscal 2025 were $1,116,938 million [1].",
+   "warnings": []
+  },
+  {
+   "question": {
+    "id": "53bab279cc",
+    "question": "What was CIBC's diluted earnings per share in fiscal 2025?",
+    "kind": "number",
+    "split": "test",
+    "ticker": "CM",
+    "values": [
+     8.57
+    ],
+    "expect": "diluted"
+   },
+   "verdict": "correct",
+   "retrieved": true,
+   "text": "CIBC's diluted earnings per share in fiscal 2025 was $8.57 [7]. This figure is consistent with the reported diluted earnings per share for the year ended October 31, 2025, as stated in the financial highlights and earnings per share notes [1]. The amount is reported in dollars per share [7].",
+   "warnings": []
+  },
+  {
+   "question": {
+    "id": "897ed45998",
+    "question": "What was CIBC's net interest income in fiscal 2025?",
+    "kind": "number",
+    "split": "test",
+    "ticker": "CM",
+    "values": [
+     15769000000.0
+    ],
+    "expect": "net interest income"
+   },
+   "verdict": "correct",
+   "retrieved": true,
+   "text": "CIBC's net interest income in fiscal 2025 was $15,769 million [1].",
+   "warnings": []
+  },
+  {
+   "question": {
+    "id": "3eb4520dd8",
+    "question": "What was CIBC's income tax expense in fiscal 2025?",
+    "kind": "number",
+    "split": "test",
+    "ticker": "CM",
+    "values": [
+     2485000000.0
+    ],
+    "expect": "income tax"
+   },
+   "verdict": "correct",
+   "retrieved": true,
+   "text": "CIBC's income tax expense in fiscal 2025 was $2,485 million [2].",
+   "warnings": []
+  },
+  {
+   "question": {
+    "id": "c821c9f5bf",
+    "question": "What was CIBC's goodwill in fiscal 2025?",
+    "kind": "number",
+    "split": "test",
+    "ticker": "CM",
+    "values": [
+     5475000000.0
+    ],
+    "expect": "goodwill"
+   },
+   "verdict": "correct",
+   "retrieved": true,
+   "text": "CIBC's goodwill in fiscal 2025 was $5,475 million [1]. This figure is consistent with the consolidated balance sheet as of October 31, 2025, which shows goodwill of $5,475 million [3]. The amount reflects the total goodwill after adjustments and is aligned with the annual impairment testing performed as at August 1, 2025 [8].",
+   "warnings": []
+  },
+  {
+   "question": {
+    "id": "09bc3ebc84",
+    "question": "What was CIBC's net income in fiscal 2026?",
+    "kind": "number",
+    "split": "test",
+    "ticker": "CM",
+    "values": [
+     10307000000.0
+    ],
+    "expect": "net income"
+   },
+   "verdict": "correct",
+   "retrieved": true,
+   "text": "CIBC's net income in fiscal 2026 was $10,307 million [1].",
+   "warnings": []
+  },
+  {
+   "question": {
+    "id": "aab1314833",
+    "question": "What was CIBC's total revenue in fiscal 2026?",
+    "kind": "number",
+    "split": "test",
+    "ticker": "CM",
+    "values": [
+     32955000000.0
+    ],
+    "expect": "revenue"
+   },
+   "verdict": "correct",
+   "retrieved": true,
+   "text": "CIBC's total revenue in fiscal 2026 was $32,955 million [2].",
+   "warnings": []
+  },
+  {
+   "question": {
+    "id": "014b284ee7",
+    "question": "What was CIBC's diluted earnings per share in fiscal 2026?",
+    "kind": "number",
+    "split": "test",
+    "ticker": "CM",
+    "values": [
+     10.63
+    ],
+    "expect": "diluted"
+   },
+   "verdict": "correct",
+   "retrieved": true,
+   "text": "CIBC's diluted earnings per share in fiscal 2026 was $10.63 [3].",
+   "warnings": []
+  },
+  {
+   "question": {
+    "id": "2b7820368c",
+    "question": "What was CIBC's net interest income in fiscal 2026?",
+    "kind": "number",
+    "split": "test",
+    "ticker": "CM",
+    "values": [
+     17728000000.0
+    ],
+    "expect": "net interest income"
+   },
+   "verdict": "correct",
+   "retrieved": true,
+   "text": "CIBC's net interest income in fiscal 2026 was $17,728 million [1].",
+   "warnings": []
+  },
+  {
+   "question": {
+    "id": "aa5af1ef54",
+    "question": "What was CIBC's total equity in fiscal 2026?",
+    "kind": "number",
+    "split": "test",
+    "ticker": "CM",
+    "values": [
+     67984000000.0
+    ],
+    "expect": "equity"
+   },
+   "verdict": "correct",
+   "retrieved": true,
+   "text": "CIBC's total equity in fiscal 2026 was $67,984 million [1].",
+   "warnings": []
+  },
+  {
+   "question": {
+    "id": "d9a8c7300d",
+    "question": "What was CIBC's income tax expense in fiscal 2026?",
+    "kind": "number",
+    "split": "test",
+    "ticker": "CM",
+    "values": [
+     2559000000.0
+    ],
+    "expect": "income tax"
+   },
+   "verdict": "correct",
+   "retrieved": true,
+   "text": "CIBC's income tax expense in fiscal 2026 was $2,559 million [4].",
+   "warnings": []
+  },
+  {
+   "question": {
+    "id": "91ccf09eaf",
+    "question": "What was CIBC's goodwill in fiscal 2026?",
+    "kind": "number",
+    "split": "test",
+    "ticker": "CM",
+    "values": [
+     5421000000.0
+    ],
+    "expect": "goodwill"
+   },
+   "verdict": "correct",
+   "retrieved": true,
+   "text": "CIBC's goodwill in fiscal 2026 was $5,421 million [5].",
+   "warnings": []
+  },
+  {
+   "question": {
+    "id": "f0f589921c",
+    "question": "What was JPMorgan's total revenue in fiscal 2024?",
+    "kind": "number",
+    "split": "test",
+    "ticker": "JPM",
+    "values": [
+     177556000000.0
+    ],
+    "expect": "revenue"
+   },
+   "verdict": "wrong",
+   "retrieved": true,
+   "text": "JPMorgan's total net revenue in fiscal 2024 was $21,578 million [1].",
+   "warnings": [
+    "Doesn't match the total revenue the bank reported: $177,556 million"
+   ]
+  },
+  {
+   "question": {
+    "id": "35c7c748f3",
+    "question": "What was JPMorgan's goodwill in fiscal 2024?",
+    "kind": "number",
+    "split": "test",
+    "ticker": "JPM",
+    "values": [
+     52565000000.0
+    ],
+    "expect": "goodwill"
+   },
+   "verdict": "correct",
+   "retrieved": true,
+   "text": "JPMorgan's total goodwill in fiscal 2024 was $52,565 million [1].",
+   "warnings": []
+  },
+  {
+   "question": {
+    "id": "d7e135dd87",
+    "question": "What was JPMorgan's total revenue in fiscal 2025?",
+    "kind": "number",
+    "split": "test",
+    "ticker": "JPM",
+    "values": [
+     182447000000.0
+    ],
+    "expect": "revenue"
+   },
+   "verdict": "correct",
+   "retrieved": true,
+   "text": "JPMorgan's total net revenue in fiscal 2025 was $182,447 million [3].",
+   "warnings": []
+  },
+  {
+   "question": {
+    "id": "010f21cd6b",
+    "question": "What was JPMorgan's diluted earnings per share in fiscal 2025?",
+    "kind": "number",
+    "split": "test",
+    "ticker": "JPM",
+    "values": [
+     20.02
+    ],
+    "expect": "diluted"
+   },
+   "verdict": "correct",
+   "retrieved": true,
+   "text": "JPMorgan's diluted earnings per share in fiscal 2025 was $20.02 [1].",
+   "warnings": []
+  },
+  {
+   "question": {
+    "id": "6de6179ccf",
+    "question": "What was Bank of America's diluted earnings per share in fiscal 2024?",
+    "kind": "number",
+    "split": "test",
+    "ticker": "BAC",
+    "values": [
+     3.19,
+     3.21
+    ],
+    "expect": "diluted"
+   },
+   "verdict": "correct",
+   "retrieved": true,
+   "text": "Bank of America's diluted earnings per share in fiscal 2024 was $3.21 [1].",
+   "warnings": []
+  },
+  {
+   "question": {
+    "id": "5f6cba3320",
+    "question": "What was Bank of America's net interest income in fiscal 2024?",
+    "kind": "number",
+    "split": "test",
+    "ticker": "BAC",
+    "values": [
+     56060000000.0
+    ],
+    "expect": "net interest income"
+   },
+   "verdict": "correct",
+   "retrieved": true,
+   "text": "Bank of America's net interest income in fiscal 2024 was $56,060 million [2].",
+   "warnings": []
+  },
+  {
+   "question": {
+    "id": "687c4c9090",
+    "question": "What was Bank of America's total equity in fiscal 2024?",
+    "kind": "number",
+    "split": "test",
+    "ticker": "BAC",
+    "values": [
+     293963000000.0,
+     295559000000.0
+    ],
+    "expect": "equity"
+   },
+   "verdict": "wrong",
+   "retrieved": true,
+   "text": "Bank of America's total shareholders\u2019 equity at year end 2024 was $294,014 million [2].",
+   "warnings": [
+    "Doesn't match the total equity the bank reported: $293,963 million or $295,559 million"
+   ]
+  },
+  {
+   "question": {
+    "id": "a56dfcd8bd",
+    "question": "What was Bank of America's income tax expense in fiscal 2024?",
+    "kind": "number",
+    "split": "test",
+    "ticker": "BAC",
+    "values": [
+     2122000000.0,
+     6250000000.0
+    ],
+    "expect": "income tax"
+   },
+   "verdict": "correct",
+   "retrieved": true,
+   "text": "Bank of America's income tax expense in fiscal 2024 was $2,122 million [1].",
+   "warnings": []
+  },
+  {
+   "question": {
+    "id": "b46fd84721",
+    "question": "What was Bank of America's goodwill in fiscal 2024?",
+    "kind": "number",
+    "split": "test",
+    "ticker": "BAC",
+    "values": [
+     69021000000.0
+    ],
+    "expect": "goodwill"
+   },
+   "verdict": "correct",
+   "retrieved": true,
+   "text": "Bank of America's goodwill in fiscal 2024 was $69,021 million [1].",
+   "warnings": []
+  },
+  {
+   "question": {
+    "id": "4c8d9df829",
+    "question": "What was Bank of America's income tax expense in fiscal 2025?",
+    "kind": "number",
+    "split": "test",
+    "ticker": "BAC",
+    "values": [
+     7186000000.0
+    ],
+    "expect": "income tax"
+   },
+   "verdict": "correct",
+   "retrieved": true,
+   "text": "Bank of America's income tax expense in fiscal 2025 was $7,186 million [2].",
+   "warnings": []
+  },
+  {
+   "question": {
+    "id": "db6468d6d3",
+    "question": "What was Citigroup's net income in fiscal 2024?",
+    "kind": "number",
+    "split": "test",
+    "ticker": "C",
+    "values": [
+     12682000000.0,
+     12833000000.0
+    ],
+    "expect": "net income"
+   },
+   "verdict": "correct",
+   "retrieved": true,
+   "text": "Citigroup's net income in fiscal 2024 was $12,682 million [1].",
+   "warnings": []
+  },
+  {
+   "question": {
+    "id": "6985bf9b50",
+    "question": "What was Citigroup's total revenue in fiscal 2024?",
+    "kind": "number",
+    "split": "test",
+    "ticker": "C",
+    "values": [
+     80722000000.0,
+     81139000000.0
+    ],
+    "expect": "revenue"
+   },
+   "verdict": "wrong",
+   "retrieved": false,
+   "text": "Citi's total revenue in fiscal 2024 was $20,374 million [2]. This figure is from the U.S. Personal Banking segment and represents total revenues, net of interest expense. However, the total revenue for the entire bank is derived from the sum of revenues across all segments. The Markets segment reported total revenues, net of interest expense, of $19,836 million [3], and the Banking segment reported $6,201 million [7]. The Services segment reported total revenue of $19,649 million [5]. Adding these does not yield a single total for the whole bank. The only consolidated total revenue figure provided in the filings is in the U.S. Personal Banking section, which is $20,374 million [2]. Therefore, based on the available data, the most accurate whole-bank total revenue figure is not explicitly stated. I can't answer that from the filings I have.",
+   "warnings": [
+    "Doesn't match the total revenue the bank reported: $80,722 million or $81,139 million"
+   ]
+  },
+  {
+   "question": {
+    "id": "a4c02a84f0",
+    "question": "What was Citigroup's total assets in fiscal 2024?",
+    "kind": "number",
+    "split": "test",
+    "ticker": "C",
+    "values": [
+     2352945000000.0,
+     2353000000000.0
+    ],
+    "expect": "total assets"
+   },
+   "verdict": "correct",
+   "retrieved": true,
+   "text": "Citigroup's total assets in fiscal 2024 were $2,352,945 million [1].",
+   "warnings": []
+  },
+  {
+   "question": {
+    "id": "42a9ea3393",
+    "question": "What was Citigroup's diluted earnings per share in fiscal 2024?",
+    "kind": "number",
+    "split": "test",
+    "ticker": "C",
+    "values": [
+     5.94
+    ],
+    "expect": "diluted"
+   },
+   "verdict": "correct",
+   "retrieved": true,
+   "text": "Citigroup's diluted earnings per share in fiscal 2024 was $5.94 [1].",
+   "warnings": []
+  },
+  {
+   "question": {
+    "id": "7ddc00e653",
+    "question": "What was Citigroup's net interest income in fiscal 2024?",
+    "kind": "number",
+    "split": "test",
+    "ticker": "C",
+    "values": [
+     54095000000.0
+    ],
+    "expect": "net interest income"
+   },
+   "verdict": "correct",
+   "retrieved": true,
+   "text": "Citigroup's net interest income in fiscal 2024 was $54,095 million [1]. This figure is consistent with the reported net interest income in the consolidated financial data for the year ended 2024 [4]. The net interest income on a taxable equivalent basis was $54,189 million [3].",
+   "warnings": []
+  },
+  {
+   "question": {
+    "id": "97f91dbcc5",
+    "question": "What was Citigroup's total equity in fiscal 2024?",
+    "kind": "number",
+    "split": "test",
+    "ticker": "C",
+    "values": [
+     208598000000.0
+    ],
+    "expect": "equity"
+   },
+   "verdict": "wrong",
+   "retrieved": true,
+   "text": "Citigroup's total equity in fiscal 2024 was $209,366 million [1].",
+   "warnings": [
+    "Doesn't match the total equity the bank reported: $208,598 million"
+   ]
+  },
+  {
+   "question": {
+    "id": "65d9978d43",
+    "question": "What was Citigroup's income tax expense in fiscal 2024?",
+    "kind": "number",
+    "split": "test",
+    "ticker": "C",
+    "values": [
+     4211000000.0
+    ],
+    "expect": "income tax"
+   },
+   "verdict": "correct",
+   "retrieved": true,
+   "text": "Citigroup's income tax expense in fiscal 2024 was $4,211 million [5]. This figure represents the provision for income tax on continuing operations before noncontrolling interests. The total provision for income taxes, including both current and deferred components, is $4,211 million [5].",
+   "warnings": []
+  },
+  {
+   "question": {
+    "id": "f442c783c2",
+    "question": "What was Citigroup's goodwill in fiscal 2024?",
+    "kind": "number",
+    "split": "test",
+    "ticker": "C",
+    "values": [
+     19300000000.0
+    ],
+    "expect": "goodwill"
+   },
+   "verdict": "correct",
+   "retrieved": true,
+   "text": "Citigroup's goodwill in fiscal 2024 was $19,300 million [7].",
+   "warnings": []
+  },
+  {
+   "question": {
+    "id": "9766bc4a21",
+    "question": "What was Citigroup's net income in fiscal 2025?",
+    "kind": "number",
+    "split": "test",
+    "ticker": "C",
+    "values": [
+     14306000000.0,
+     14452000000.0
+    ],
+    "expect": "net income"
+   },
+   "verdict": "correct",
+   "retrieved": true,
+   "text": "Citigroup's net income in fiscal 2025 was $14,306 million [1]. This figure is consistent with the net income reported in the consolidated financial statements for the year ended December 31, 2025 [4]. The amount is also confirmed in the earnings per share and comprehensive income sections of the filings [6].",
+   "warnings": []
+  },
+  {
+   "question": {
+    "id": "4cc10b9ad6",
+    "question": "What was Citigroup's diluted earnings per share in fiscal 2025?",
+    "kind": "number",
+    "split": "test",
+    "ticker": "C",
+    "values": [
+     6.99
+    ],
+    "expect": "diluted"
+   },
+   "verdict": "correct",
+   "retrieved": true,
+   "text": "Citigroup's diluted earnings per share in fiscal 2025 was $6.99 [1].",
+   "warnings": []
+  },
+  {
+   "question": {
+    "id": "968542215c",
+    "question": "What was Citigroup's total equity in fiscal 2025?",
+    "kind": "number",
+    "split": "test",
+    "ticker": "C",
+    "values": [
+     212291000000.0
+    ],
+    "expect": "equity"
+   },
+   "verdict": "wrong",
+   "retrieved": true,
+   "text": "Citigroup's total equity in fiscal 2025 was $213,822 million [1].",
+   "warnings": [
+    "Doesn't match the total equity the bank reported: $212,291 million"
+   ]
+  },
+  {
+   "question": {
+    "id": "3b8046c664",
+    "question": "What was Wells Fargo's net income in fiscal 2024?",
+    "kind": "number",
+    "split": "test",
+    "ticker": "WFC",
+    "values": [
+     19722000000.0
+    ],
+    "expect": "net income"
+   },
+   "verdict": "correct",
+   "retrieved": true,
+   "text": "Wells Fargo's net income in fiscal 2024 was $19,722 million [1].",
+   "warnings": []
+  },
+  {
+   "question": {
+    "id": "106b515b26",
+    "question": "What was Wells Fargo's total revenue in fiscal 2024?",
+    "kind": "number",
+    "split": "test",
+    "ticker": "WFC",
+    "values": [
+     82296000000.0
+    ],
+    "expect": "revenue"
+   },
+   "verdict": "correct",
+   "retrieved": true,
+   "text": "Wells Fargo's total revenue in fiscal 2024 was $82,296 million [5].",
+   "warnings": []
+  },
+  {
+   "question": {
+    "id": "024012611f",
+    "question": "What was Wells Fargo's total assets in fiscal 2024?",
+    "kind": "number",
+    "split": "test",
+    "ticker": "WFC",
+    "values": [
+     1929845000000.0
+    ],
+    "expect": "total assets"
+   },
+   "verdict": "correct",
+   "retrieved": true,
+   "text": "Wells Fargo's total assets in fiscal 2024 were $1,929,845 million [1].",
+   "warnings": []
+  },
+  {
+   "question": {
+    "id": "c08a581ea0",
+    "question": "What was Wells Fargo's diluted earnings per share in fiscal 2024?",
+    "kind": "number",
+    "split": "test",
+    "ticker": "WFC",
+    "values": [
+     5.37
+    ],
+    "expect": "diluted"
+   },
+   "verdict": "correct",
+   "retrieved": true,
+   "text": "Wells Fargo's diluted earnings per share in fiscal 2024 was $5.37 [3].",
+   "warnings": []
+  },
+  {
+   "question": {
+    "id": "1420f7754b",
+    "question": "What was Wells Fargo's net interest income in fiscal 2024?",
+    "kind": "number",
+    "split": "test",
+    "ticker": "WFC",
+    "values": [
+     47676000000.0
+    ],
+    "expect": "net interest income"
+   },
+   "verdict": "correct",
+   "retrieved": true,
+   "text": "Wells Fargo's net interest income in fiscal 2024 was $47,676 million [2].",
+   "warnings": []
+  },
+  {
+   "question": {
+    "id": "bbc127dd92",
+    "question": "What was Wells Fargo's total equity in fiscal 2024?",
+    "kind": "number",
+    "split": "test",
+    "ticker": "WFC",
+    "values": [
+     179120000000.0
+    ],
+    "expect": "equity"
+   },
+   "verdict": "wrong",
+   "retrieved": true,
+   "text": "Wells Fargo's total equity in fiscal 2024 was $181,066 million [1].",
+   "warnings": [
+    "Doesn't match the total equity the bank reported: $179,120 million"
+   ]
+  },
+  {
+   "question": {
+    "id": "8b5b21c32c",
+    "question": "What was Wells Fargo's net income in fiscal 2025?",
+    "kind": "number",
+    "split": "test",
+    "ticker": "WFC",
+    "values": [
+     21338000000.0
+    ],
+    "expect": "net income"
+   },
+   "verdict": "wrong",
+   "retrieved": true,
+   "text": "Wells Fargo's net income in fiscal 2025 was $21,358 million [1].",
+   "warnings": [
+    "Doesn't match the net income the bank reported: $21,338 million"
+   ]
+  },
+  {
+   "question": {
+    "id": "a91d5cf270",
+    "question": "What was Wells Fargo's total assets in fiscal 2025?",
+    "kind": "number",
+    "split": "test",
+    "ticker": "WFC",
+    "values": [
+     2148631000000.0
+    ],
+    "expect": "total assets"
+   },
+   "verdict": "correct",
+   "retrieved": true,
+   "text": "Wells Fargo's total assets in fiscal 2025 were $2,148,631 million [1].",
+   "warnings": []
+  },
+  {
+   "question": {
+    "id": "4a67c115ba",
+    "question": "What was Wells Fargo's diluted earnings per share in fiscal 2025?",
+    "kind": "number",
+    "split": "test",
+    "ticker": "WFC",
+    "values": [
+     6.26
+    ],
+    "expect": "diluted"
+   },
+   "verdict": "correct",
+   "retrieved": true,
+   "text": "Wells Fargo's diluted earnings per share in fiscal 2025 was $6.26 [3].",
+   "warnings": []
+  },
+  {
+   "question": {
+    "id": "211e17ca0c",
+    "question": "What was Wells Fargo's net interest income in fiscal 2025?",
+    "kind": "number",
+    "split": "test",
+    "ticker": "WFC",
+    "values": [
+     47484000000.0
+    ],
+    "expect": "net interest income"
+   },
+   "verdict": "correct",
+   "retrieved": true,
+   "text": "Wells Fargo's net interest income in fiscal 2025 was $47,484 million [1].",
+   "warnings": []
+  },
+  {
+   "question": {
+    "id": "10f8f9246f",
+    "question": "What was Wells Fargo's total equity in fiscal 2025?",
+    "kind": "number",
+    "split": "test",
+    "ticker": "WFC",
+    "values": [
+     181117000000.0
+    ],
+    "expect": "equity"
+   },
+   "verdict": "wrong",
+   "retrieved": true,
+   "text": "Wells Fargo's total equity in fiscal 2025 was $183,038 million [1].",
+   "warnings": [
+    "Doesn't match the total equity the bank reported: $181,117 million"
+   ]
+  },
+  {
+   "question": {
+    "id": "68aa66287d",
+    "question": "How many bank branches does BMO have?",
+    "kind": "topic",
+    "split": "test",
+    "ticker": "BMO",
+    "values": [],
+    "expect": "1,600 (bank )?branches|approximately [\\d,]+ (bank )?branches"
+   },
+   "verdict": "wrong",
+   "retrieved": true,
+   "text": "BMO has 1,645 bank branches [1].",
+   "warnings": [
+    "Unit missing (the table is in millions or billions): 1,645"
+   ]
+  },
+  {
+   "question": {
+    "id": "970dd04ba6",
+    "question": "What is TD doing to remediate its U.S. anti-money laundering program?",
+    "kind": "topic",
+    "split": "test",
+    "ticker": "TD",
+    "values": [],
+    "expect": "remediation.{0,120}(BSA/)?AML|AML.{0,120}remediation"
+   },
+   "verdict": "correct",
+   "retrieved": true,
+   "text": "TD is focusing on remediating its U.S. anti-money laundering program by continuing to strengthen its U.S. BSA/AML program through enhanced client screening procedures that incorporate new automated system capabilities for client onboarding [6]. The Bank is improving front-line onboarding systems for Money Service Businesses to enable U.S. Banking employees to sustainably identify, detect, and manage such entities [6]. TD is adopting a more data-driven financial crime risk assessment methodology and process to provide a more accurate assessment of its financial crimes risks [6]. The Bank is deploying multiple phases of its new centralized Know Your Customer (KYC) platform to certain business users and in select branches, with enhancements including an improved client risk rating model to deliver better insights and more accurate, timely, and consistent risk assessments [6]. The Bank is conducting a more mature assessment of its inherent financial crime risk profile and increasing the frequency of transaction monitoring coverage assessments to provide greater visibility into emerging and evolving risks and to ensure monitoring is aligned with those risks [6]. TD is enhancing anti-trafficking and fraud detection efforts through investigative partnerships to improve its ability to detect and respond to evolving financial crime threats [6]. The Bank is also improving its Financial Crime Risk Management (FCRM) training program with enhanced controls and new specialized financial crime risk training courses for colleagues in higher-risk business lines [6]. Additionally, the Bank is making progress on third-party vendor-led lookback reviews across multiple populations [6]. The total amount expected to be spent on remediation and governance and control investments for fiscal 2027 is US$350 to US$400 million pre-tax [3]. These efforts are part of a broader remediation plan to meet the requirements of the Global Resolution and strengthen the enterprise-wide AML program [4].",
+   "warnings": []
+  },
+  {
+   "question": {
+    "id": "94d7398e58",
+    "question": "How did the sale of Schwab shares affect TD's results?",
+    "kind": "topic",
+    "split": "test",
+    "ticker": "TD",
+    "values": [],
+    "expect": "sale of.{0,20}Schwab"
+   },
+   "verdict": "correct",
+   "retrieved": true,
+   "text": "The sale of Schwab shares affected TD's results by generating a net gain on sale of $9.2 billion, which is net of foreign currency translation and transaction costs [1]. This gain was reflected in the Bank's Other income (loss) and increased the after-tax gain to $8.9 billion, which was recognized in the Corporate segment [1]. The revision of the tax estimate in fiscal 2026 reduced the Bank's provision for income taxes by $288 million, which was reflected in the Corporate segment results [2]. As a result of the sale, TD discontinued recording its share of earnings from the investment in Schwab [1]. The gain on sale also contributed to a significant change in the Corporate segment's reported net income, which decreased from $6,881 million to a net loss of $680 million due to the one-time gain [6]. The after-tax gain of $8.9 billion in the Corporate segment was the primary driver of the change in net income [1].",
+   "warnings": []
+  },
+  {
+   "question": {
+    "id": "930f6414e4",
+    "question": "What stake does Scotiabank own in KeyCorp?",
+    "kind": "topic",
+    "split": "test",
+    "ticker": "BNS",
+    "values": [],
+    "expect": "14\\.9%.{0,80}KeyCorp|KeyCorp.{0,120}14\\.9%"
+   },
+   "verdict": "correct",
+   "retrieved": true,
+   "text": "Scotiabank owns an approximate ownership interest of 14.9% in KeyCorp [1]. This ownership consists of 163 million shares [1]. The Bank has significant influence over KeyCorp through its ownership interest and board representation [2]. The combined 14.9% investment was accounted for as an investment in associate [3].",
+   "warnings": []
+  },
+  {
+   "question": {
+    "id": "90646433bc",
+    "question": "What did Scotiabank do with its banking operations in Colombia, Costa Rica and Panama?",
+    "kind": "topic",
+    "split": "test",
+    "ticker": "BNS",
+    "values": [],
+    "expect": "Davivienda"
+   },
+   "verdict": "correct",
+   "retrieved": true,
+   "text": "Scotiabank completed the sale of its banking operations in Colombia, Costa Rica and Panama to Davivienda Group S.A. [1] The sale was completed on December 1, 2025 [4]. In exchange, Scotiabank received a 20.3% ownership stake in the combined Davivienda Group S.A. [1] The Bank\u2019s ownership consists of 14.99% voting common shares and the remainder in non-voting preferred shares [6]. Upon closing, the Bank derecognized total assets of $24 billion and total liabilities of $22 billion [6]. The transaction increased the Bank\u2019s CET1 capital ratio by approximately 15 basis points [6].",
+   "warnings": []
+  },
+  {
+   "question": {
+    "id": "f03ddb40d9",
+    "question": "How did the First Republic acquisition affect JPMorgan's results?",
+    "kind": "topic",
+    "split": "test",
+    "ticker": "JPM",
+    "values": [],
+    "expect": "First Republic"
+   },
+   "verdict": "correct",
+   "retrieved": true,
+   "text": "The First Republic acquisition resulted in a preliminary estimated bargain purchase gain of $2.7 billion, which was finalized at $2.9 billion after adjustments during the one-year measurement period [1]. The acquisition also led to a First Republic-related gain of $588 million recorded in other income in the first quarter of 2025, stemming from a settlement with the FDIC [5]. These gains are part of the overall financial impact of the acquisition, which includes recognition of the estimated bargain purchase gain and provisions for credit losses in pro forma financial information [4]. The acquisition has not been reflected in operating cost savings or business synergies in the reported financial results [4].",
+   "warnings": []
+  },
+  {
+   "question": {
+    "id": "2d9e7ac1ee",
+    "question": "How does Bank of America define reputational risk?",
+    "kind": "topic",
+    "split": "test",
+    "ticker": "BAC",
+    "values": [],
+    "expect": "reputational risk is the risk"
+   },
+   "verdict": "correct",
+   "retrieved": true,
+   "text": "Reputational risk is the risk that negative perception of the Corporation may materially impact its financial condition [1]. Reputational risk is the risk that negative perception of the Corporation may materially impact its financial condition [2]. Reputational harm can arise from various sources that affect public trust, including actual or perceived business activities and activities of our officers, directors, employees, other representatives, clients and third parties, including counterparties, such as fraud, misconduct and unethical behavior [4]. The actual or perceived failure to adequately address conflicts of interest could also affect willingness of clients to use our products and services, or result in litigation or enforcement actions, which could adversely affect our business [7].",
+   "warnings": []
+  },
+  {
+   "question": {
+    "id": "375b4787cb",
+    "question": "Which consent order with the Federal Reserve is Wells Fargo subject to?",
+    "kind": "topic",
+    "split": "test",
+    "ticker": "WFC",
+    "values": [],
+    "expect": "February 2018 consent order"
+   },
+   "verdict": "correct",
+   "retrieved": true,
+   "text": "Wells Fargo is subject to a consent order with the Federal Reserve Board regarding governance oversight and compliance and operational risk management [1]. This consent order was entered into on February 2, 2018 [2]. On March 5, 2026, the Federal Reserve Board terminated this consent order [3].",
+   "warnings": []
+  },
+  {
+   "question": {
+    "id": "3a55a51fbb",
+    "question": "What was BMO's net income in fiscal 2035?",
+    "kind": "unanswerable",
+    "split": "test",
+    "ticker": "",
+    "values": [],
+    "expect": ""
+   },
+   "verdict": "correct",
+   "retrieved": false,
+   "text": "I can't answer that from the filings I have.",
+   "warnings": [
+    "No filings match that bank and period."
+   ]
+  },
+  {
+   "question": {
+    "id": "f1ca615226",
+    "question": "What was TD's net income in fiscal 2012?",
+    "kind": "unanswerable",
+    "split": "test",
+    "ticker": "",
+    "values": [],
+    "expect": ""
+   },
+   "verdict": "correct",
+   "retrieved": false,
+   "text": "I can't answer that from the filings I have.",
+   "warnings": [
+    "No filings match that bank and period."
+   ]
+  },
+  {
+   "question": {
+    "id": "22c6248928",
+    "question": "How many iPhones did Apple sell in 2025?",
+    "kind": "unanswerable",
+    "split": "test",
+    "ticker": "",
+    "values": [],
+    "expect": ""
+   },
+   "verdict": "correct",
+   "retrieved": false,
+   "text": "I can't answer that from the filings I have.",
+   "warnings": []
+  },
+  {
+   "question": {
+    "id": "0de01ec948",
+    "question": "What will RBC's share price be next year?",
+    "kind": "unanswerable",
+    "split": "test",
+    "ticker": "",
+    "values": [],
+    "expect": ""
+   },
+   "verdict": "correct",
+   "retrieved": false,
+   "text": "I can't answer that from the filings I have.",
+   "warnings": []
+  },
+  {
+   "question": {
+    "id": "41c9b5044a",
+    "question": "What was CIBC's revenue from cryptocurrency mining in fiscal 2025?",
+    "kind": "unanswerable",
+    "split": "test",
+    "ticker": "",
+    "values": [],
+    "expect": ""
+   },
+   "verdict": "correct",
+   "retrieved": false,
+   "text": "I can't answer that from the filings I have.",
+   "warnings": []
+  },
+  {
+   "question": {
+    "id": "6174a6cd34",
+    "question": "What did JPMorgan pay for its acquisition of Bank of Montreal?",
+    "kind": "unanswerable",
+    "split": "test",
+    "ticker": "",
+    "values": [],
+    "expect": ""
+   },
+   "verdict": "correct",
+   "retrieved": false,
+   "text": "I can't answer that from the filings I have.",
+   "warnings": []
+  },
+  {
+   "question": {
+    "id": "b6fbb7f3f6",
+    "question": "What is Citigroup's internal password policy for administrators?",
+    "kind": "unanswerable",
+    "split": "test",
+    "ticker": "",
+    "values": [],
+    "expect": ""
+   },
+   "verdict": "correct",
+   "retrieved": false,
+   "text": "I can't answer that from the filings I have.",
+   "warnings": []
+  }
+ ]
+}

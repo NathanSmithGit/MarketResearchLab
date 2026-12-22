@@ -8,9 +8,9 @@ banks under US GAAP (``us-gaap``); both are handled the same way.
 from __future__ import annotations
 
 import csv
+from collections.abc import Iterable
 from dataclasses import asdict, dataclass, fields
 from pathlib import Path
-from typing import Iterable
 
 REPORT_FORMS = {"10-K", "10-Q", "40-F", "20-F", "6-K", "10-K/A", "10-Q/A", "40-F/A", "20-F/A"}
 SKIP_TAXONOMIES = {"dei"}  # document/entity info, not financials

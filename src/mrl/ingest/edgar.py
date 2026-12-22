@@ -11,10 +11,10 @@ from __future__ import annotations
 import json
 import re
 import time
+from collections.abc import Iterable, Iterator
 from dataclasses import asdict, dataclass, field
 from datetime import date
 from pathlib import Path
-from typing import Iterable, Iterator
 
 import requests
 from requests.adapters import HTTPAdapter
@@ -36,7 +36,7 @@ PERIODIC_FORMS = {"10-K", "10-Q", "40-F", "20-F"}
 
 READABLE_EXTENSIONS = (".htm", ".html", ".txt", ".pdf")
 # XBRL viewer pages, index pages and the full-submission bundle are not documents.
-SKIP_NAME = re.compile(r"(^R\d+\.htm$)|(-index(-headers)?\.html?$)|(^FilingSummary)", re.I)
+SKIP_NAME = re.compile(r"(^R\d+\.htm$)|(-index(-headers)?\.html?$)|(^FilingSummary)", re.IGNORECASE)
 
 
 class EdgarError(RuntimeError):

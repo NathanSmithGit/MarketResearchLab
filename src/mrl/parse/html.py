@@ -20,6 +20,8 @@ from pathlib import Path
 
 from bs4 import BeautifulSoup, NavigableString, Tag, XMLParsedAsHTMLWarning
 
+from mrl.parse import layout
+
 warnings.filterwarnings("ignore", category=XMLParsedAsHTMLWarning)
 
 BLOCK_TAGS = {
@@ -36,10 +38,10 @@ BULLETS = ("•", "●", "▪", "■", "◦", "‣", "–", "—", "-", "\u25cf"
 DEFAULT_SIZE_PT = 10.0
 
 _SPACE = re.compile(r"\s+")
-_NUMERIC = re.compile(r"^[\(\-–—]?\$?\s*[\d,]*\.?\d+\s*%?\)?$|^[–—-]$|^n\.?[am]\.?$", re.I)
-_FONT_SIZE = re.compile(r"font-size\s*:\s*([\d.]+)\s*(pt|px|%|em)?", re.I)
-_FONT_WEIGHT = re.compile(r"font-weight\s*:\s*([\w]+)", re.I)
-_HIDDEN = re.compile(r"display\s*:\s*none", re.I)
+_NUMERIC = re.compile(r"^[\(\-–—]?\$?\s*[\d,]*\.?\d+\s*%?\)?$|^[–—-]$|^n\.?[am]\.?$", re.IGNORECASE)
+_FONT_SIZE = re.compile(r"font-size\s*:\s*([\d.]+)\s*(pt|px|%|em)?", re.IGNORECASE)
+_FONT_WEIGHT = re.compile(r"font-weight\s*:\s*([\w]+)", re.IGNORECASE)
+_HIDDEN = re.compile(r"display\s*:\s*none", re.IGNORECASE)
 
 
 @dataclass
@@ -90,10 +92,26 @@ def parse_html(html: bytes | str) -> list[Block]:
         tag.unwrap()
 
     items: list[_Para | list[list[str]]] = []
-    walker = _Walker(items)
-    walker.walk(soup, DEFAULT_SIZE_PT, False)
-    walker.flush()
+    if layout.is_positioned(soup):
+        _read_positioned(soup, items)
+    else:
+        walker = _Walker(items)
+        walker.walk(soup, DEFAULT_SIZE_PT, False)
+        walker.flush()
     return _finalise(items)
+
+
+def _read_positioned(soup: BeautifulSoup, items: list) -> None:
+    for pieces in layout.regions(soup):
+        rows = [r for r in map(merge_cells, layout.to_rows(pieces)) if r]
+        if layout.is_table(rows, is_numeric):
+            # Leading one-cell rows are the table's title: make them headings.
+            while len(rows) > 2 and len(rows[0]) == 1 and not is_numeric(rows[0][0]):
+                items.append(_Para([(rows.pop(0)[0], pieces[0].size_pt, True)]))
+            items.append(rows)
+        else:
+            items.extend(_Para([(line.text, line.size_pt, line.bold)])
+                         for line in layout.to_paragraphs(pieces))
 
 
 class _Walker:
@@ -239,7 +257,7 @@ def _finalise(items: list) -> list[Block]:
         if hs is not None:
             level = level_of[hs]
             prev = blocks[-1] if blocks else None
-            if prev and prev.kind == "heading" and prev.level == level and text[:1].islower():
+            if prev and prev.kind == "heading" and text[:1].islower():
                 prev.text += " " + text  # heading wrapped onto a second line
             else:
                 blocks.append(Block("heading", text=text, level=level))
@@ -255,7 +273,7 @@ def _shape(text: str) -> str:
 
 
 def _is_page_marker(text: str) -> bool:
-    return bool(re.fullmatch(r"(page\s*)?\d{1,3}|x{0,3}(ix|iv|v?i{0,3})|table of contents", text, re.I))
+    return bool(re.fullmatch(r"(page\s*)?\d{1,3}|x{0,3}(ix|iv|v?i{0,3})|table of contents", text, re.IGNORECASE))
 
 
 def _continues(prev: str, nxt: str) -> bool:
