@@ -61,6 +61,9 @@ def _parser() -> argparse.ArgumentParser:
     sp.add_argument("--split", choices=("dev", "test"), default="dev")
     sp.add_argument("--limit", type=int, help="Ask only this many questions (evenly spread)")
     sp.add_argument("--out", type=Path, help="Save the scores and every graded answer as JSON")
+
+    sp = sub.add_parser("study", help="Earnings-tone study: score releases, get prices, run the tests")
+    sp.add_argument("step", choices=("tone", "prices", "run"))
     return p
 
 
@@ -86,6 +89,14 @@ def main(argv: list[str] | None = None) -> int:
             from mrl.evaluate import run
 
             return run.main(args.what, args.split, args.limit, args.out, settings)
+        if args.cmd == "study":
+            from mrl.study import prices, run
+
+            try:
+                return run.main(args.step, settings)
+            except prices.PriceError as e:
+                print(f"error: {e}", file=sys.stderr)
+                return 1
         if args.cmd == "serve":
             import uvicorn
 
