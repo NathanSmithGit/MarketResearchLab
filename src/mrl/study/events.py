@@ -15,30 +15,45 @@ WINDOWS = {"reaction": (0, 1), "drift": (2, 21), "long_drift": (2, 60)}
 HISTORY = 4
 
 
+def _daily(returns: pd.DataFrame, ticker: str, factors: tuple[str, ...], day: str) -> tuple[pd.Series, int] | None:
+    """Actual minus expected return on every day, and the position of day 0."""
+    data = returns[[ticker, *factors]].dropna()
+    zero = int(data.index.searchsorted(pd.Timestamp(day)))
+    if zero >= len(data) or (data.index[zero] - pd.Timestamp(day)).days > 5:
+        return None
+    first, last = max(0, zero + ESTIMATION[0]), zero + ESTIMATION[1]
+    if last - first + 1 < MIN_ESTIMATION_DAYS:
+        return None
+    x = np.column_stack([np.ones(len(data)), data[list(factors)]])
+    fit = slice(first, last + 1)
+    coef, *_ = np.linalg.lstsq(x[fit], data[ticker].to_numpy()[fit], rcond=None)
+    return data[ticker] - x @ coef, zero
+
+
 def abnormal_returns(returns: pd.DataFrame, ticker: str, factors: tuple[str, ...], day: str) -> dict:
     """Cumulative abnormal return in each window; NaN where the window is incomplete.
 
     `day` is the first date the market could react; a weekend or holiday moves to the
     next trading day.
     """
-    out = {name: np.nan for name in WINDOWS}
-    data = returns[[ticker, *factors]].dropna()
-    zero = data.index.searchsorted(pd.Timestamp(day))
-    if zero >= len(data) or (data.index[zero] - pd.Timestamp(day)).days > 5:
+    out = {"day0": None} | {name: np.nan for name in WINDOWS}
+    if (found := _daily(returns, ticker, factors, day)) is None:
         return out
-    out["day0"] = data.index[zero].date().isoformat()
-    first, last = max(0, zero + ESTIMATION[0]), zero + ESTIMATION[1]
-    if last - first + 1 < MIN_ESTIMATION_DAYS:
-        return out
-    fit = data.iloc[first:last + 1]
-    x = np.column_stack([np.ones(len(fit)), fit[list(factors)]])
-    coef, *_ = np.linalg.lstsq(x, fit[ticker].to_numpy(), rcond=None)
+    abnormal, zero = found
+    out["day0"] = abnormal.index[zero].date().isoformat()
     for name, (a, b) in WINDOWS.items():
-        if zero + b < len(data):
-            window = data.iloc[zero + a:zero + b + 1]
-            expected = np.column_stack([np.ones(len(window)), window[list(factors)]]) @ coef
-            out[name] = float((window[ticker].to_numpy() - expected).sum())
+        if zero + b < len(abnormal):
+            out[name] = float(abnormal.iloc[zero + a:zero + b + 1].sum())
     return out
+
+
+def path(returns: pd.DataFrame, ticker: str, factors: tuple[str, ...], day: str,
+         before: int = 5, after: int = 21) -> np.ndarray | None:
+    """Abnormal return on each day from `before` days ahead of the release to `after` days on."""
+    if (found := _daily(returns, ticker, factors, day)) is None:
+        return None
+    abnormal, zero = found
+    return abnormal.iloc[zero - before:zero + after + 1].to_numpy() if zero + after < len(abnormal) else None
 
 
 def tone_surprise(frame: pd.DataFrame, column: str) -> pd.Series:

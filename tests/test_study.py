@@ -4,7 +4,7 @@ import pandas as pd
 import pytest
 
 from mrl.config import Settings
-from mrl.study import events, prices, releases, run, tone
+from mrl.study import charts, events, prices, releases, run, tone
 
 LEX = tone.Lexicon(frozenset({"strong", "record", "improved"}), frozenset({"loss", "losses", "decline", "nonperforming"}))
 
@@ -170,7 +170,7 @@ def test_reaction_day():
     assert day("BMO", "2010-05-26", "16", "no date") == "2010-05-26"
 
 
-def test_whole_analysis_recovers_a_planted_effect():
+def test_whole_analysis_recovers_a_planted_effect(tmp_path):
     """From daily returns to the primary result, with tone moving drift by 1% per s.d."""
     rng = np.random.default_rng(5)
     index = pd.bdate_range("2008-10-01", "2026-12-20")
@@ -190,8 +190,12 @@ def test_whole_analysis_recovers_a_planted_effect():
         zero = index.searchsorted(pd.Timestamp(e.day))
         if not np.isnan(s):
             daily.iloc[zero + 2:zero + 22, daily.columns.get_loc(e.ticker)] += .02 * s / 20
-    results = run.analyse(run.build_panel(panel_tone, daily))
+    panel = run.build_panel(panel_tone, daily)
+    results = run.analyse(panel)
     r = results["primary"]
     assert r["low"] < .02 < r["high"] and r["p"] < .001
     assert results["checks"].keys() >= {"US banks", "Canadian banks", "2010-2017", "2018 on"}
     assert "Primary" in run.table(results)
+    charts.estimates(results, tmp_path / "a.png")
+    charts.moves(panel, daily, tmp_path / "b.png")
+    assert (tmp_path / "a.png").stat().st_size > 5000 and (tmp_path / "b.png").stat().st_size > 5000

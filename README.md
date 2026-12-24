@@ -17,7 +17,7 @@ is checked against the figures the bank reported in XBRL.
 | Retrieval-augmented answers with citations (Ollama, swappable provider) | ✅ done |
 | Evaluation: retrieval, answer accuracy, figures checked against XBRL | ✅ done |
 | FastAPI service, Docker Compose, GitHub Actions CI | ✅ done |
-| Quant study: earnings-release tone vs later returns ([design](docs/earnings-tone-study.md)) | ⏳ releases scored, returns next |
+| Quant study: earnings-release tone vs later returns ([results](docs/earnings-tone-results.md)) | ✅ done |
 
 ## Results
 
@@ -171,7 +171,14 @@ line item the SEC data holds under two different values; all versions are kept.
 ## Earnings-tone study
 
 Do a bank's shares keep outperforming after a release that sounds more positive than
-usual? The [design](docs/earnings-tone-study.md) was committed before any price data was
+usual? **No sign of it.** One standard deviation of extra positivity goes with a -0.04% abnormal
+return over the next month (95% interval -0.38% to +0.30%, 570 releases). The study
+could reliably detect effects of about 0.5%, so smaller ones remain possible.
+[Full results](docs/earnings-tone-results.md).
+
+![Estimates for the main test, secondary windows and checks](study/estimates.png)
+
+The [design](docs/earnings-tone-study.md) was committed before any price data was
 collected, and so were the tone scores of 611 releases since 2010
 ([study/tone.csv](study/tone.csv)).
 

@@ -155,9 +155,14 @@ def main(step: str, settings: Settings) -> int:
     else:
         if not list(settings.prices_dir.glob("*.csv")):
             raise prices.PriceError("No prices yet: run `mrl study prices` first.")
-        panel = build_panel(pd.read_csv(OUT / "tone.csv"), prices.returns(settings.prices_dir))
+        returns = prices.returns(settings.prices_dir)
+        panel = build_panel(pd.read_csv(OUT / "tone.csv"), returns)
         results = analyse(panel)
         (OUT / "results.json").write_text(json.dumps(results, indent=2) + "\n", encoding="utf-8")
         panel.to_csv(settings.data_dir / "processed" / "study_panel.csv", index=False)
+        from mrl.study import charts
+
+        charts.estimates(results, OUT / "estimates.png")
+        charts.moves(panel, returns, OUT / "moves.png")
         print(table(results))
     return 0

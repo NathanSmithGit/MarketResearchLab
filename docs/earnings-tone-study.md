@@ -107,4 +107,4 @@ errors) is reported beside the estimate, so a null result can be read properly.
 
 ## Deviations
 
-None yet.
+None. The [results](earnings-tone-results.md) mark the two checks that were added afterwards.
