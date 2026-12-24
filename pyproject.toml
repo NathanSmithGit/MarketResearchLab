@@ -33,7 +33,7 @@ mrl = "mrl.cli:main"
 where = ["src"]
 
 [tool.setuptools.package-data]
-"mrl.api" = ["*.html"]
+"mrl.api" = ["static/*"]
 
 [tool.ruff]
 line-length = 110

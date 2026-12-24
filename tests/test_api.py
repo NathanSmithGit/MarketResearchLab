@@ -60,6 +60,28 @@ def test_ask_refusal_bad_input_and_model_down(api):
     assert down.status_code == 503 and "Ollama" in down.json()["detail"]
 
 
+def test_banks_and_compare(api):
+    body = api.get("/banks").json()
+    assert body["banks"] == [{"ticker": "BMO", "name": "BMO", "group": "canada",
+                              "years": [{"year": 2025, "periods": ["FY"]}]}]
+    assert "net income" in body["metrics"]
+    data = api.get("/compare", params={"metric": "net income", "group": "canada"}).json()
+    assert data["currency"] == "CAD" and len(data["banks"]) == 5
+    assert data["banks"][0]["points"] == [
+        {"year": 2025, "value": 8.725e9, "form": "40-F", "filed": "2025-12-04", "restated": False}]
+    assert api.get("/compare", params={"metric": "vibes"}).status_code == 422
+    assert api.get("/compare", params={"group": "mars"}).status_code == 422
+
+
+def test_study_results_and_static_files(api, monkeypatch, tmp_path):
+    assert api.get("/study").json()["primary"]["n"] == 570
+    monkeypatch.setattr("mrl.api.app.STUDY_RESULTS", tmp_path / "none.json")
+    assert api.get("/study").status_code == 404
+    page = api.get("/").text
+    for name in ("app.css", "app.js"):
+        assert f"/static/{name}" in page and api.get(f"/static/{name}").status_code == 200
+
+
 def test_other_endpoints(api):
     assert api.get("/health").json() == {"status": "ok", "model": "stub", "banks": ["BMO"], "filings": 1}
     assert api.get("/search", params={"q": "net income"}).json()[0]["accession"] == "acc"
