@@ -30,12 +30,14 @@ describes these banks, not all stocks.
 Day 0 is the first trading day on which the market could react: the release's date if it
 came out before the 16:00 New York close, otherwise the next trading day. EDGAR's
 acceptance time gives an upper bound on the release time. Canadian banks often file hours after
-publishing, so the date printed in the release is compared with it.
+publishing, so for them day 0 is the date printed in the release when it is at most three
+days before the filing date. All nine banks publish results before or during New York trading.
 
 ## Tone
 
 - Text: the release's prose. Tables, forward-looking-statement and non-GAAP boilerplate, and
-  contact details are removed.
+  contact details are removed. Only the first 1,500 words count, so that banks that filed
+  the whole shareholder report instead of a short release are measured on like text.
 - Primary measure: (positive - negative words) / all words, using the Loughran-McDonald
   finance word lists. A positive word within three words after a negation is not counted.
 - Accounting terms that contain a listed word but carry no tone for a bank are masked before
@@ -91,6 +93,17 @@ Reported whatever they show, and not used to replace the primary result:
 
 The smallest effect the primary test could detect 80% of the time (about 2.8 standard
 errors) is reported beside the estimate, so a null result can be read properly.
+
+## Amendments before any price data was collected (2026-12-24)
+
+- Only the first 1,500 words of each release are scored (see Tone).
+- Day 0 for Canadian banks comes from the date printed in the release (see Timing).
+- A Canadian release's date is the one it carries itself ("Toronto, May 26, 2010"), not an "as of" date.
+- A US release is exhibit 99.1 of an 8-K filed from the 8th to the 25th of January, April, July
+  or October. Two Citigroup releases filed without item 2.02 are included.
+- Documents with under 700 words of prose are not releases (pre-announcements, ratio tables).
+- Result: 611 releases of a possible 612, scored in `study/tone.csv`. The missing one is
+  CIBC's for the fourth quarter of 2010.
 
 ## Deviations
 

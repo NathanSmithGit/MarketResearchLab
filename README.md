@@ -17,7 +17,7 @@ is checked against the figures the bank reported in XBRL.
 | Retrieval-augmented answers with citations (Ollama, swappable provider) | ✅ done |
 | Evaluation: retrieval, answer accuracy, figures checked against XBRL | ✅ done |
 | FastAPI service, Docker Compose, GitHub Actions CI | ✅ done |
-| Quant study: earnings-report tone vs post-earnings returns (event study) | planned |
+| Quant study: earnings-release tone vs later returns ([design](docs/earnings-tone-study.md)) | ⏳ releases scored, returns next |
 
 ## Results
 
@@ -167,6 +167,25 @@ line item the SEC data holds under two different values; all versions are kept.
    bank's XBRL figures. The answer carries a warning if a figure isn't in its passage, a
    unit is missing, or a plain question about a whole-bank yearly metric (such as net
    income or total assets) got a figure that differs from the one the bank reported.
+
+## Earnings-tone study
+
+Do a bank's shares keep outperforming after a release that sounds more positive than
+usual? The [design](docs/earnings-tone-study.md) was committed before any price data was
+collected, and so were the tone scores of 611 releases since 2010
+([study/tone.csv](study/tone.csv)).
+
+```powershell
+.venv\Scripts\python -m pip install -e ".[study]"
+.venv\Scripts\mrl study tone     # find and score the releases
+.venv\Scripts\mrl study prices   # needs a free Tiingo key in .env
+.venv\Scripts\mrl study run
+```
+
+`study tone` needs the [Loughran-McDonald dictionary](https://sraf.nd.edu/loughranmcdonald-master-dictionary/)
+saved as `data/raw/lexicon/lm.csv`. The FinBERT check also needs `model.onnx` and
+`tokenizer.json` from [Xenova/finbert](https://huggingface.co/Xenova/finbert) in
+`data/raw/finbert/`. Both allow non-commercial use only and aren't included here, nor are prices.
 
 ## Docker
 

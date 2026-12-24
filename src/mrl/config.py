@@ -22,6 +22,9 @@ class Settings(BaseSettings):
     llm_url: str = Field(default="", alias="MRL_LLM_URL")
     llm_api_key: str = Field(default="", alias="MRL_LLM_API_KEY", repr=False)
 
+    # Daily share prices for the earnings-tone study.
+    tiingo_api_key: str = Field(default="", alias="TIINGO_API_KEY", repr=False)
+
     # SEC fair-access policy allows at most 10 requests per second.
     sec_min_interval_s: float = 0.12
     max_document_bytes: int = 30_000_000
@@ -45,6 +48,18 @@ class Settings(BaseSettings):
     @property
     def vectors_dir(self) -> Path:
         return self.data_dir / "processed" / "vectors"
+
+    @property
+    def releases_dir(self) -> Path:
+        return self.data_dir / "raw" / "releases"
+
+    @property
+    def prices_dir(self) -> Path:
+        return self.data_dir / "raw" / "prices"
+
+    @property
+    def lexicon_path(self) -> Path:
+        return self.data_dir / "raw" / "lexicon" / "lm.csv"
 
     @property
     def qdrant_dir(self) -> Path:
