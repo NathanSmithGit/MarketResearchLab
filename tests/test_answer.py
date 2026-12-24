@@ -185,3 +185,24 @@ def test_figures_given_before_declining_are_still_checked(facts):
     a = ask(f"Net income was $9,999 million [1]. The total is not stated. {NO_ANSWER}", facts)
     assert a.answered and "Not found in the cited passage: $9,999 million" in a.warnings
     assert not ask(f"The passages cover other topics. {NO_ANSWER}", facts).answered
+
+
+def test_yearly_uses_one_line_item_and_the_latest_filing(tmp_path):
+    def fact(ticker, concept, value, year, filed, unit="USD"):
+        start, end = (f"{year - 1}-11-01", f"{year}-10-31") if ticker == "BMO" else (f"{year}-01-01", f"{year}-12-31")
+        return Fact(ticker, "x", concept, "", unit, value, start, end, year, "FY", "10-K", filed, "", "")
+
+    write_csv([fact("WFC", "NetIncomeLoss", 3.301e9, 2020, "2021-02-23"),
+               fact("WFC", "NetIncomeLoss", 3.377e9, 2020, "2022-02-22"),
+               fact("WFC", "ProfitLoss", 3.662e9, 2020, "2023-02-21"),  # includes minority interests
+               fact("WFC", "NetIncomeLoss", 22e9, 2021, "2022-02-22"),
+               fact("WFC", "NetIncomeLoss", 22.109e9, 2021, "2022-02-22")], tmp_path / "WFC.csv")
+    write_csv([fact("BMO", "ProfitLoss", 8.725e9, 2025, "2025-12-04", "CAD"),
+               fact("BMO", "ProfitLoss", 6.2e9, 2025, "2025-12-04", "USD")], tmp_path / "BMO.csv")
+    index = FactIndex(tmp_path)
+    first, second = index.yearly("WFC", "net income")
+    assert (first.value, first.filed, first.restated) == (3.377e9, "2022-02-22", True)
+    assert second.value == 22.109e9  # the exact figure, not the rounded one
+    assert [p.value for p in index.yearly("BMO", "net income")] == [8.725e9]
+    assert index.yearly("WFC", "net income", first=2021) == [second]
+    assert index.yearly("TD", "net income") == []

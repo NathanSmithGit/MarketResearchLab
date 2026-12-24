@@ -5,6 +5,7 @@ ENV PYTHONUNBUFFERED=1 FASTEMBED_CACHE_PATH=/opt/models
 
 COPY pyproject.toml README.md ./
 COPY src ./src
+COPY study/results.json ./study/results.json
 RUN pip install --no-cache-dir .
 
 # Bake the embedding models in, so the container starts without downloading them.

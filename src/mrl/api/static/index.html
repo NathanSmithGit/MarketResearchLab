@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Market Research Lab</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+<header>
+  <a class="brand" href="#ask">Market Research Lab</a>
+  <nav aria-label="Pages">
+    <a href="#ask">Ask</a>
+    <a href="#compare">Compare banks</a>
+    <a href="#study">Tone study</a>
+  </nav>
+</header>
+
+<main id="ask">
+  <h1>Ask about a bank's filings</h1>
+  <p class="lead">Answers come only from the banks' SEC filings, and each figure is checked against its source.</p>
+  <form id="ask-form" class="ask">
+    <input id="question" aria-label="Question" required minlength="3" maxlength="500" autocomplete="off"
+           placeholder="What was BMO's net income in fiscal 2025?">
+    <button class="primary" id="ask-button">Ask</button>
+  </form>
+  <div class="columns">
+    <section aria-labelledby="examples-title">
+      <h2 id="examples-title">Try one of these</h2>
+      <ul id="examples" class="examples"></ul>
+    </section>
+    <section aria-labelledby="builder-title">
+      <h2 id="builder-title">Or look up a yearly figure</h2>
+      <form id="builder" class="builder">
+        <label>Bank <select id="b-bank"></select></label>
+        <label>Figure <select id="b-metric"></select></label>
+        <label>Fiscal year <select id="b-year"></select></label>
+        <button>Ask this</button>
+      </form>
+      <p class="note" id="coverage"></p>
+    </section>
+  </div>
+  <p id="ask-status" class="status" role="status"></p>
+  <div id="answers" aria-live="polite"></div>
+</main>
+
+<main id="compare" hidden>
+  <h1>Compare banks</h1>
+  <p class="lead">Yearly figures as each bank reported them to regulators. No language model is involved.</p>
+  <div class="filters">
+    <div class="segmented" role="group" aria-label="Country">
+      <button type="button" data-group="canada" aria-pressed="true">Canadian banks</button>
+      <button type="button" data-group="us" aria-pressed="false">US banks</button>
+    </div>
+    <label>Figure <select id="c-metric"></select></label>
+  </div>
+  <h2 id="c-title"></h2>
+  <div id="c-legend" class="legend"></div>
+  <div id="c-chart" class="chart"></div>
+  <p id="c-status" class="status" role="status"></p>
+  <div class="scroll"><table id="c-table"></table></div>
+  <p class="note" id="c-note"></p>
+</main>
+
+<main id="study" hidden>
+  <h1>Does an upbeat earnings release predict a bank's returns?</h1>
+  <div id="study-body"></div>
+  <p id="study-status" class="status" role="status"></p>
+</main>
+
+<footer>
+  <p>On 113 test questions about yearly figures, 86.7% of answers were correct, 11.5% wrong and 1.8% declined.
+  Check the source before relying on an answer. For research only, not investment advice.
+  <a href="https://github.com/NathanSmithGit/MarketResearchLab">Code and methods</a></p>
+</footer>
+<script src="/static/app.js"></script>
+</body>
+</html>

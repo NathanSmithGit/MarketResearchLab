@@ -5,6 +5,18 @@ the Canadian Big Five banks (BMO, RBC, TD, Scotiabank, CIBC), with US banks as a
 comparison group. Every answer cites the filing it came from, and every number it states
 is checked against the figures the bank reported in XBRL.
 
+![Asking for BMO's net income: the answer, its figure check and the cited table](docs/images/ask.jpg)
+
+The web interface has three pages:
+
+- **Ask:** type a question or build one from menus. Each answer shows its figure checks and
+  the cited passages, with the figures highlighted and a link to the filing.
+- **Compare banks:** charts and tables of eight yearly figures since 2017, taken straight from
+  the banks' XBRL data with restatements marked.
+- **Tone study:** the results of the [quant study](docs/earnings-tone-results.md).
+
+![Net income of the five Canadian banks since 2017](docs/images/compare.jpg)
+
 ## Roadmap
 
 | Stage | Status |
@@ -17,6 +29,7 @@ is checked against the figures the bank reported in XBRL.
 | Retrieval-augmented answers with citations (Ollama, swappable provider) | ✅ done |
 | Evaluation: retrieval, answer accuracy, figures checked against XBRL | ✅ done |
 | FastAPI service, Docker Compose, GitHub Actions CI | ✅ done |
+| Web interface: ask, compare banks, study results | ✅ done |
 | Quant study: earnings-release tone vs later returns ([results](docs/earnings-tone-results.md)) | ✅ done |
 
 ## Results
@@ -119,7 +132,7 @@ Optional, on Windows with a GPU: embedding is several times faster through Direc
 .venv\Scripts\mrl search "How does BMO manage cyber risk?"
 .venv\Scripts\mrl ask "What was BMO's net income in fiscal 2025?"
 
-# Web page at http://localhost:8000, API docs at http://localhost:8000/docs
+# Web interface at http://localhost:8000, API docs at http://localhost:8000/docs
 .venv\Scripts\mrl serve
 
 # Score the system on the held-out questions

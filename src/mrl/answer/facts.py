@@ -30,6 +30,15 @@ SYNONYMS = {"revenue": "total revenue", "profit": "net income", "assets": "total
             "income taxes": "income tax expense"}
 
 
+@dataclass(frozen=True)
+class Yearly:
+    year: int
+    value: float
+    form: str
+    filed: str
+    restated: bool  # an earlier filing gave a different figure
+
+
 @dataclass
 class FactIndex:
     """One bank's facts sorted by absolute value, for "was this figure ever reported?"."""
@@ -83,6 +92,33 @@ class FactIndex:
         concepts = METRICS[metric][0]
         return sorted({f.value for f in self.facts(ticker) if f.concept in concepts and f.end == end
                        and f.start in ("", start) and f.unit.split("/")[0] in ("CAD", "USD")})
+
+    def yearly(self, ticker: str, metric: str, first: int = 0) -> list[Yearly]:
+        """One figure per fiscal year, for charts.
+
+        Sticks to a single line item (the last listed in METRICS that the bank uses, so US
+        net income excludes minority interests) and takes the most recently filed value,
+        which is the restated one if the bank restated it.
+        """
+        canadian = ticker in CANADIAN
+        month, unit = ("10-31", "CAD") if canadian else ("12-31", "USD")
+        by_concept: dict[str, dict[int, list[Fact]]] = {}
+        for f in self.facts(ticker):
+            year = int(f.end[:4])
+            start = f"{year - 1}-11-01" if canadian else f"{year}-01-01"
+            if (f.concept in METRICS[metric][0] and f.end[5:] == month and f.start in ("", start)
+                    and f.unit.split("/")[0] == unit and year >= first):
+                by_concept.setdefault(f.concept, {}).setdefault(year, []).append(f)
+        years: dict[int, list[Fact]] = {}
+        for concept in METRICS[metric][0]:  # later line items replace earlier ones
+            years |= by_concept.get(concept, {})
+        out = []
+        for year, facts in sorted(years.items()):
+            # Within one filing the same figure can also appear rounded; keep the exact one.
+            best = max(facts, key=lambda f: (f.filed, len(f"{abs(f.value):.4f}".rstrip("0."))))
+            changed = any(abs(f.value - best.value) > 0.001 * abs(best.value) for f in facts)
+            out.append(Yearly(year, best.value, best.form, best.filed, changed))
+        return out
 
     def expected(self, question: str) -> tuple[str, list[float]] | None:
         """For a plain question about one whole-bank yearly metric, what was reported.
