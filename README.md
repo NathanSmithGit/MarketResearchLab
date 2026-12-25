@@ -209,16 +209,30 @@ saved as `data/raw/lexicon/lm.csv`. The FinBERT check also needs `model.onnx` an
 
 ## Docker
 
+The quickest way to try it. This needs only [Docker](https://www.docker.com/products/docker-desktop/),
+not Python or an SEC contact name:
+
 ```powershell
+$env:MRL_DATA = "./sample"
 docker compose up -d --build
-docker compose exec ollama ollama pull qwen3:4b-instruct
-docker compose run --rm api mrl index
-docker compose restart api
 ```
 
-This runs the web service, a Qdrant server and Ollama. It reads the filings already
-parsed into `data/`, so run `mrl download`, `parse` and `facts` first. The service has no
-login and listens only on this computer.
+Then open http://localhost:8000. The first start takes a while: it downloads Ollama and a
+2.5 GB language model. Later starts reuse both.
+
+The [sample](sample) holds 45 passages from four BMO, TD and JPMorgan annual reports, enough
+for questions such as "What was BMO's net income in fiscal 2025?", plus the yearly figures of
+all nine banks for the comparison charts. To use your own filings, run `mrl download`,
+`parse` and `facts` first and leave `MRL_DATA` unset.
+
+```powershell
+docker compose run --rm index mrl index   # after adding filings, then:
+docker compose restart api
+docker compose down                       # stop (add -v to delete the index and model too)
+```
+
+Without a GPU, answers can take a minute or more. For an NVIDIA GPU, uncomment the line in
+`docker-compose.yml`. The service has no login and listens only on this computer.
 
 ## Tests
 
@@ -227,4 +241,5 @@ login and listens only on this computer.
 ```
 
 Tests replace the SEC, the embedding model and the language model with stand-ins, so they
-run offline. CI runs them with `ruff`, then builds the Docker image and checks that it starts.
+run offline. CI runs them with `ruff`,
+then starts the full Docker setup on the sample and checks a real answer from the model.

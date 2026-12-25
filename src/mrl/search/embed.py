@@ -62,8 +62,11 @@ class Embedder:
                 known[str(hashes[i])] = vec
         vectors = np.stack([known[str(h)] for h in hashes])
         if missing:
-            path.parent.mkdir(parents=True, exist_ok=True)
-            np.savez(path, hashes=hashes, vectors=vectors)
+            try:
+                path.parent.mkdir(parents=True, exist_ok=True)
+                np.savez(path, hashes=hashes, vectors=vectors)
+            except PermissionError:  # a folder mounted into Docker may be read-only
+                print(f"note: can't save vectors in {self.cache_dir}; they'll be recomputed next time")
         return vectors
 
     def query(self, text: str) -> list[float]:

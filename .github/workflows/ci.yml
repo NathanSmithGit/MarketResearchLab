@@ -18,12 +18,24 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: docker compose config --quiet
-      - run: docker build -t mrl .
-      # The image starts, connects to Qdrant and reports healthy with an empty index.
-      - run: |
-          docker network create mrl
-          docker run -d --network mrl --name qdrant qdrant/qdrant:v1.21.0
-          docker run -d --network mrl --name api -e QDRANT_URL=http://qdrant:6333 -p 8000:8000 --restart on-failure mrl
-          for i in $(seq 30); do curl -fs localhost:8000/health && exit 0; sleep 2; done
-          docker logs api; exit 1
+      # The documented command, on the included sample: Qdrant, Ollama, the real model and the app.
+      - run: docker compose up -d --build
+        env: {MRL_DATA: ./sample}
+      - name: Ask a question and check the answer
+        run: |
+          for i in $(seq 30); do curl -fs localhost:8000/health && break; sleep 2; done
+          curl -fsS localhost:8000/ask -H 'Content-Type: application/json' \
+            -d '{"question": "What was BMO'"'"'s net income in fiscal 2025?"}' | tee answer.json
+          jq -e '.answered and (.text | contains("8,725")) and .warnings == []
+                 and .checks[0].in_cited_passage and any(.sources[]; .cited)' answer.json
+          curl -fsS 'localhost:8000/compare?group=us' | jq -e '[.banks[].points | length] | min >= 9'
+          curl -fsS localhost:8000/study | jq -e '.primary.n == 570'
+      - name: Starting again reuses the model and the index
+        run: |
+          docker compose down
+          docker compose up -d
+          docker compose logs index | grep 'Already indexed'
+          for i in $(seq 30); do curl -fs localhost:8000/health | jq -e '.filings == 4' && exit 0; sleep 2; done; exit 1
+        env: {MRL_DATA: ./sample}
+      - if: failure()
+        run: docker compose ps -a; docker compose logs --tail 60

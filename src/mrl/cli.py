@@ -44,6 +44,7 @@ def _parser() -> argparse.ArgumentParser:
 
     sp = sub.add_parser("index", help="Embed parsed filings and store them in Qdrant")
     sp.add_argument("--tickers", nargs="+", help="Tickers (default: every parsed bank)")
+    sp.add_argument("--if-empty", action="store_true", help="Do nothing if filings are already indexed")
 
     sp = sub.add_parser("search", help="Show the passages that best match a question")
     sp.add_argument("question")
@@ -78,8 +79,7 @@ def main(argv: list[str] | None = None) -> int:
                 parse_ticker(ticker.upper(), settings, args.force, args.workers)
             return 0
         if args.cmd == "index":
-            build_index(args.tickers, settings)
-            return 0
+            return build_index(args.tickers, settings, args.if_empty)
         if args.cmd == "search":
             show_search(args.question, args.k, args.mode, settings)
             return 0
@@ -157,14 +157,22 @@ def _parse_filing(job: tuple[Path, Path, Path]) -> str:
     return f"  {folder.name}: {len(chunks)} chunks, {len(facts)} inline facts{warning}"
 
 
-def build_index(tickers: list[str] | None, settings: Settings) -> None:
+def build_index(tickers: list[str] | None, settings: Settings, if_empty: bool = False) -> int:
     from mrl.search import store  # imported here: loading the models is slow
     from mrl.search.embed import Embedder
 
     tickers = [t.upper() for t in tickers] if tickers else \
         sorted(p.name for p in settings.chunks_dir.glob("*") if p.is_dir())
+    if not tickers:
+        print(f"error: no parsed filings in {settings.chunks_dir}. Run `mrl download` and `mrl parse` first.",
+              file=sys.stderr)
+        return 1
     client = store.connect(settings)
     store.create_collection(client)
+    if if_empty and (count := client.count(store.COLLECTION).count):
+        print(f"Already indexed: {count} chunks.")
+        client.close()
+        return 0
     embedder = Embedder(settings.vectors_dir)
     for ticker in tickers:
         start, total = time.perf_counter(), 0
@@ -172,6 +180,7 @@ def build_index(tickers: list[str] | None, settings: Settings) -> None:
             total += store.index_filing(client, embedder, path)
         print(f"{ticker}: {total} chunks indexed in {time.perf_counter() - start:.0f}s", flush=True)
     client.close()
+    return 0
 
 
 def show_search(question: str, k: int, mode: str, settings: Settings) -> None:
