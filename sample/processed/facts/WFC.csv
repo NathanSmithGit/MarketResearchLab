@@ -1,0 +1,106 @@
+ticker,taxonomy,concept,label,unit,value,start,end,fiscal_year,fiscal_period,form,filed,accession,frame
+WFC,us-gaap,Assets,Assets,USD,1951757000000.0,,2017-12-31,2017,FY,10-K,2018-03-01,0000072971-18-000272,
+WFC,us-gaap,Assets,Assets,USD,1895883000000.0,,2018-12-31,2018,FY,10-K,2019-02-27,0000072971-19-000227,
+WFC,us-gaap,Assets,Assets,USD,1927555000000.0,,2019-12-31,2019,FY,10-K,2020-02-27,0000072971-20-000217,
+WFC,us-gaap,Assets,Assets,USD,1955163000000.0,,2020-12-31,2020,FY,10-K,2021-02-23,0000072971-21-000197,
+WFC,us-gaap,Assets,Assets,USD,1952911000000.0,,2020-12-31,2021,Q2,10-Q,2021-07-28,0000072971-21-000267,
+WFC,us-gaap,Assets,Assets,USD,1948068000000.0,,2021-12-31,2021,FY,10-K,2022-02-22,0000072971-22-000096,
+WFC,us-gaap,Assets,Assets,USD,1881016000000.0,,2022-12-31,2022,FY,10-K,2023-02-21,0000072971-23-000071,
+WFC,us-gaap,Assets,Assets,USD,1881020000000.0,,2022-12-31,2023,Q1,10-Q,2023-05-02,0000072971-23-000102,
+WFC,us-gaap,Assets,Assets,USD,1932468000000.0,,2023-12-31,2023,FY,10-K,2024-02-20,0000072971-24-000064,
+WFC,us-gaap,Assets,Assets,USD,1929845000000.0,,2024-12-31,2024,FY,10-K,2025-02-25,0000072971-25-000066,
+WFC,us-gaap,Assets,Assets,USD,2148631000000.0,,2025-12-31,2025,FY,10-K,2026-02-24,0000072971-26-000133,
+WFC,us-gaap,EarningsPerShareDiluted,"Earnings Per Share, Diluted",USD/shares,4.1,2017-01-01,2017-12-31,2017,FY,10-K,2018-03-01,0000072971-18-000272,
+WFC,us-gaap,EarningsPerShareDiluted,"Earnings Per Share, Diluted",USD/shares,4.28,2018-01-01,2018-12-31,2018,FY,10-K,2019-02-27,0000072971-19-000227,
+WFC,us-gaap,EarningsPerShareDiluted,"Earnings Per Share, Diluted",USD/shares,4.05,2019-01-01,2019-12-31,2019,FY,10-K,2020-02-27,0000072971-20-000217,
+WFC,us-gaap,EarningsPerShareDiluted,"Earnings Per Share, Diluted",USD/shares,4.09,2019-01-01,2019-12-31,2021,FY,10-K,2022-02-22,0000072971-22-000096,CY2019
+WFC,us-gaap,EarningsPerShareDiluted,"Earnings Per Share, Diluted",USD/shares,0.41,2020-01-01,2020-12-31,2020,FY,10-K,2021-02-23,0000072971-21-000197,
+WFC,us-gaap,EarningsPerShareDiluted,"Earnings Per Share, Diluted",USD/shares,0.43,2020-01-01,2020-12-31,2021,FY,10-K,2022-02-22,0000072971-22-000096,
+WFC,us-gaap,EarningsPerShareDiluted,"Earnings Per Share, Diluted",USD/shares,4.95,2021-01-01,2021-12-31,2021,FY,10-K,2022-02-22,0000072971-22-000096,
+WFC,us-gaap,EarningsPerShareDiluted,"Earnings Per Share, Diluted",USD/shares,5.08,2021-01-01,2021-12-31,2023,FY,10-K,2024-02-20,0000072971-24-000064,CY2021
+WFC,us-gaap,EarningsPerShareDiluted,"Earnings Per Share, Diluted",USD/shares,3.14,2022-01-01,2022-12-31,2022,FY,10-K,2023-02-21,0000072971-23-000071,
+WFC,us-gaap,EarningsPerShareDiluted,"Earnings Per Share, Diluted",USD/shares,3.27,2022-01-01,2022-12-31,2023,FY,10-K,2024-02-20,0000072971-24-000064,
+WFC,us-gaap,EarningsPerShareDiluted,"Earnings Per Share, Diluted",USD/shares,4.83,2023-01-01,2023-12-31,2023,FY,10-K,2024-02-20,0000072971-24-000064,
+WFC,us-gaap,EarningsPerShareDiluted,"Earnings Per Share, Diluted",USD/shares,5.37,2024-01-01,2024-12-31,2024,FY,10-K,2025-02-25,0000072971-25-000066,
+WFC,us-gaap,EarningsPerShareDiluted,"Earnings Per Share, Diluted",USD/shares,6.26,2025-01-01,2025-12-31,2025,FY,10-K,2026-02-24,0000072971-26-000133,CY2025
+WFC,us-gaap,Goodwill,Goodwill,USD,26587000000.0,,2017-12-31,2017,FY,10-K,2018-03-01,0000072971-18-000272,
+WFC,us-gaap,Goodwill,Goodwill,USD,26418000000.0,,2018-12-31,2018,FY,10-K,2019-02-27,0000072971-19-000227,
+WFC,us-gaap,Goodwill,Goodwill,USD,26390000000.0,,2019-12-31,2019,FY,10-K,2020-02-27,0000072971-20-000217,
+WFC,us-gaap,Goodwill,Goodwill,USD,26392000000.0,,2020-12-31,2020,FY,10-K,2021-02-23,0000072971-21-000197,
+WFC,us-gaap,Goodwill,Goodwill,USD,25180000000.0,,2021-12-31,2021,FY,10-K,2022-02-22,0000072971-22-000096,
+WFC,us-gaap,Goodwill,Goodwill,USD,25173000000.0,,2022-12-31,2022,FY,10-K,2023-02-21,0000072971-23-000071,
+WFC,us-gaap,Goodwill,Goodwill,USD,25175000000.0,,2023-12-31,2023,FY,10-K,2024-02-20,0000072971-24-000064,
+WFC,us-gaap,Goodwill,Goodwill,USD,25167000000.0,,2024-12-31,2024,FY,10-K,2025-02-25,0000072971-25-000066,
+WFC,us-gaap,Goodwill,Goodwill,USD,24967000000.0,,2025-12-31,2025,FY,10-K,2026-02-24,0000072971-26-000133,
+WFC,us-gaap,IncomeTaxExpenseBenefit,Income Tax Expense (Benefit),USD,4917000000.0,2017-01-01,2017-12-31,2017,FY,10-K,2018-03-01,0000072971-18-000272,
+WFC,us-gaap,IncomeTaxExpenseBenefit,Income Tax Expense (Benefit),USD,5662000000.0,2018-01-01,2018-12-31,2018,FY,10-K,2019-02-27,0000072971-19-000227,
+WFC,us-gaap,IncomeTaxExpenseBenefit,Income Tax Expense (Benefit),USD,4157000000.0,2019-01-01,2019-12-31,2019,FY,10-K,2020-02-27,0000072971-20-000217,
+WFC,us-gaap,IncomeTaxExpenseBenefit,Income Tax Expense (Benefit),USD,5761000000.0,2019-01-01,2019-12-31,2021,FY,10-K,2022-02-22,0000072971-22-000096,CY2019
+WFC,us-gaap,IncomeTaxExpenseBenefit,Income Tax Expense (Benefit),USD,-3005000000.0,2020-01-01,2020-12-31,2020,FY,10-K,2021-02-23,0000072971-21-000197,
+WFC,us-gaap,IncomeTaxExpenseBenefit,Income Tax Expense (Benefit),USD,-1157000000.0,2020-01-01,2020-12-31,2021,FY,10-K,2022-02-22,0000072971-22-000096,
+WFC,us-gaap,IncomeTaxExpenseBenefit,Income Tax Expense (Benefit),USD,5578000000.0,2021-01-01,2021-12-31,2021,FY,10-K,2022-02-22,0000072971-22-000096,
+WFC,us-gaap,IncomeTaxExpenseBenefit,Income Tax Expense (Benefit),USD,5764000000.0,2021-01-01,2021-12-31,2023,FY,10-K,2024-02-20,0000072971-24-000064,CY2021
+WFC,us-gaap,IncomeTaxExpenseBenefit,Income Tax Expense (Benefit),USD,2087000000.0,2022-01-01,2022-12-31,2022,FY,10-K,2023-02-21,0000072971-23-000071,
+WFC,us-gaap,IncomeTaxExpenseBenefit,Income Tax Expense (Benefit),USD,2251000000.0,2022-01-01,2022-12-31,2023,FY,10-K,2024-02-20,0000072971-24-000064,
+WFC,us-gaap,IncomeTaxExpenseBenefit,Income Tax Expense (Benefit),USD,2607000000.0,2023-01-01,2023-12-31,2023,FY,10-K,2024-02-20,0000072971-24-000064,
+WFC,us-gaap,IncomeTaxExpenseBenefit,Income Tax Expense (Benefit),USD,3399000000.0,2024-01-01,2024-12-31,2024,FY,10-K,2025-02-25,0000072971-25-000066,
+WFC,us-gaap,IncomeTaxExpenseBenefit,Income Tax Expense (Benefit),USD,3841000000.0,2025-01-01,2025-12-31,2025,FY,10-K,2026-02-24,0000072971-26-000133,CY2025
+WFC,us-gaap,InterestIncomeExpenseNet,"Interest Income (Expense), Net",USD,49557000000.0,2017-01-01,2017-12-31,2017,FY,10-K,2018-03-01,0000072971-18-000272,
+WFC,us-gaap,InterestIncomeExpenseNet,"Interest Income (Expense), Net",USD,49995000000.0,2018-01-01,2018-12-31,2018,FY,10-K,2019-02-27,0000072971-19-000227,
+WFC,us-gaap,InterestIncomeExpenseNet,"Interest Income (Expense), Net",USD,47231000000.0,2019-01-01,2019-12-31,2019,FY,10-K,2020-02-27,0000072971-20-000217,
+WFC,us-gaap,InterestIncomeExpenseNet,"Interest Income (Expense), Net",USD,47303000000.0,2019-01-01,2019-12-31,2021,FY,10-K,2022-02-22,0000072971-22-000096,CY2019
+WFC,us-gaap,InterestIncomeExpenseNet,"Interest Income (Expense), Net",USD,39835000000.0,2020-01-01,2020-12-31,2020,FY,10-K,2021-02-23,0000072971-21-000197,
+WFC,us-gaap,InterestIncomeExpenseNet,"Interest Income (Expense), Net",USD,39956000000.0,2020-01-01,2020-12-31,2021,FY,10-K,2022-02-22,0000072971-22-000096,
+WFC,us-gaap,InterestIncomeExpenseNet,"Interest Income (Expense), Net",USD,35779000000.0,2021-01-01,2021-12-31,2021,FY,10-K,2022-02-22,0000072971-22-000096,
+WFC,us-gaap,InterestIncomeExpenseNet,"Interest Income (Expense), Net",USD,44950000000.0,2022-01-01,2022-12-31,2022,FY,10-K,2023-02-21,0000072971-23-000071,
+WFC,us-gaap,InterestIncomeExpenseNet,"Interest Income (Expense), Net",USD,52375000000.0,2023-01-01,2023-12-31,2023,FY,10-K,2024-02-20,0000072971-24-000064,
+WFC,us-gaap,InterestIncomeExpenseNet,"Interest Income (Expense), Net",USD,47676000000.0,2024-01-01,2024-12-31,2024,FY,10-K,2025-02-25,0000072971-25-000066,
+WFC,us-gaap,InterestIncomeExpenseNet,"Interest Income (Expense), Net",USD,47484000000.0,2025-01-01,2025-12-31,2025,FY,10-K,2026-02-24,0000072971-26-000133,CY2025
+WFC,us-gaap,NetIncomeLoss,Net Income (Loss) Attributable to Parent,USD,22183000000.0,2017-01-01,2017-12-31,2017,FY,10-K,2018-03-01,0000072971-18-000272,
+WFC,us-gaap,NetIncomeLoss,Net Income (Loss) Attributable to Parent,USD,22393000000.0,2018-01-01,2018-12-31,2018,FY,10-K,2019-02-27,0000072971-19-000227,
+WFC,us-gaap,NetIncomeLoss,Net Income (Loss) Attributable to Parent,USD,19549000000.0,2019-01-01,2019-12-31,2019,FY,10-K,2020-02-27,0000072971-20-000217,
+WFC,us-gaap,NetIncomeLoss,Net Income (Loss) Attributable to Parent,USD,19715000000.0,2019-01-01,2019-12-31,2021,FY,10-K,2022-02-22,0000072971-22-000096,CY2019
+WFC,us-gaap,NetIncomeLoss,Net Income (Loss) Attributable to Parent,USD,3301000000.0,2020-01-01,2020-12-31,2020,FY,10-K,2021-02-23,0000072971-21-000197,
+WFC,us-gaap,NetIncomeLoss,Net Income (Loss) Attributable to Parent,USD,3377000000.0,2020-01-01,2020-12-31,2021,FY,10-K,2022-02-22,0000072971-22-000096,
+WFC,us-gaap,NetIncomeLoss,Net Income (Loss) Attributable to Parent,USD,21548000000.0,2021-01-01,2021-12-31,2021,FY,10-K,2022-02-22,0000072971-22-000096,
+WFC,us-gaap,NetIncomeLoss,Net Income (Loss) Attributable to Parent,USD,22109000000.0,2021-01-01,2021-12-31,2023,FY,10-K,2024-02-20,0000072971-24-000064,CY2021
+WFC,us-gaap,NetIncomeLoss,Net Income (Loss) Attributable to Parent,USD,13182000000.0,2022-01-01,2022-12-31,2022,FY,10-K,2023-02-21,0000072971-23-000071,
+WFC,us-gaap,NetIncomeLoss,Net Income (Loss) Attributable to Parent,USD,13677000000.0,2022-01-01,2022-12-31,2023,FY,10-K,2024-02-20,0000072971-24-000064,
+WFC,us-gaap,NetIncomeLoss,Net Income (Loss) Attributable to Parent,USD,19142000000.0,2023-01-01,2023-12-31,2023,FY,10-K,2024-02-20,0000072971-24-000064,
+WFC,us-gaap,NetIncomeLoss,Net Income (Loss) Attributable to Parent,USD,19722000000.0,2024-01-01,2024-12-31,2024,FY,10-K,2025-02-25,0000072971-25-000066,
+WFC,us-gaap,NetIncomeLoss,Net Income (Loss) Attributable to Parent,USD,21338000000.0,2025-01-01,2025-12-31,2025,FY,10-K,2026-02-24,0000072971-26-000133,CY2025
+WFC,us-gaap,ProfitLoss,"Net Income (Loss), Including Portion Attributable to Noncontrolling Interest",USD,22876000000.0,2018-01-01,2018-12-31,2020,FY,10-K,2021-02-23,0000072971-21-000197,CY2018
+WFC,us-gaap,ProfitLoss,"Net Income (Loss), Including Portion Attributable to Noncontrolling Interest",USD,20041000000.0,2019-01-01,2019-12-31,2020,FY,10-K,2021-02-23,0000072971-21-000197,CY2019
+WFC,us-gaap,ProfitLoss,"Net Income (Loss), Including Portion Attributable to Noncontrolling Interest",USD,3586000000.0,2020-01-01,2020-12-31,2020,FY,10-K,2021-02-23,0000072971-21-000197,
+WFC,us-gaap,ProfitLoss,"Net Income (Loss), Including Portion Attributable to Noncontrolling Interest",USD,3662000000.0,2020-01-01,2020-12-31,2022,FY,10-K,2023-02-21,0000072971-23-000071,CY2020
+WFC,us-gaap,ProfitLoss,"Net Income (Loss), Including Portion Attributable to Noncontrolling Interest",USD,23238000000.0,2021-01-01,2021-12-31,2021,FY,10-K,2022-02-22,0000072971-22-000096,
+WFC,us-gaap,ProfitLoss,"Net Income (Loss), Including Portion Attributable to Noncontrolling Interest",USD,23799000000.0,2021-01-01,2021-12-31,2023,FY,10-K,2024-02-20,0000072971-24-000064,CY2021
+WFC,us-gaap,ProfitLoss,"Net Income (Loss), Including Portion Attributable to Noncontrolling Interest",USD,12882000000.0,2022-01-01,2022-12-31,2022,FY,10-K,2023-02-21,0000072971-23-000071,
+WFC,us-gaap,ProfitLoss,"Net Income (Loss), Including Portion Attributable to Noncontrolling Interest",USD,13378000000.0,2022-01-01,2022-12-31,2023,FY,10-K,2024-02-20,0000072971-24-000064,CY2022
+WFC,us-gaap,ProfitLoss,"Net Income (Loss), Including Portion Attributable to Noncontrolling Interest",USD,19029000000.0,2023-01-01,2023-12-31,2023,FY,10-K,2024-02-20,0000072971-24-000064,CY2023
+WFC,us-gaap,Revenues,Revenues,USD,88389000000.0,2017-01-01,2017-12-31,2017,FY,10-K,2018-03-01,0000072971-18-000272,
+WFC,us-gaap,Revenues,Revenues,USD,86408000000.0,2018-01-01,2018-12-31,2018,FY,10-K,2019-02-27,0000072971-19-000227,
+WFC,us-gaap,Revenues,Revenues,USD,85063000000.0,2019-01-01,2019-12-31,2019,FY,10-K,2020-02-27,0000072971-20-000217,CY2019
+WFC,us-gaap,RevenuesNetOfInterestExpense,"Revenues, Net of Interest Expense",USD,86408000000.0,2018-01-01,2018-12-31,2020,FY,10-K,2021-02-23,0000072971-21-000197,CY2018
+WFC,us-gaap,RevenuesNetOfInterestExpense,"Revenues, Net of Interest Expense",USD,85063000000.0,2019-01-01,2019-12-31,2020,FY,10-K,2021-02-23,0000072971-21-000197,
+WFC,us-gaap,RevenuesNetOfInterestExpense,"Revenues, Net of Interest Expense",USD,86832000000.0,2019-01-01,2019-12-31,2021,FY,10-K,2022-02-22,0000072971-22-000096,CY2019
+WFC,us-gaap,RevenuesNetOfInterestExpense,"Revenues, Net of Interest Expense",USD,72340000000.0,2020-01-01,2020-12-31,2020,FY,10-K,2021-02-23,0000072971-21-000197,
+WFC,us-gaap,RevenuesNetOfInterestExpense,"Revenues, Net of Interest Expense",USD,74264000000.0,2020-01-01,2020-12-31,2021,FY,10-K,2022-02-22,0000072971-22-000096,
+WFC,us-gaap,RevenuesNetOfInterestExpense,"Revenues, Net of Interest Expense",USD,78492000000.0,2021-01-01,2021-12-31,2021,FY,10-K,2022-02-22,0000072971-22-000096,
+WFC,us-gaap,RevenuesNetOfInterestExpense,"Revenues, Net of Interest Expense",USD,79166000000.0,2021-01-01,2021-12-31,2023,FY,10-K,2024-02-20,0000072971-24-000064,CY2021
+WFC,us-gaap,RevenuesNetOfInterestExpense,"Revenues, Net of Interest Expense",USD,73785000000.0,2022-01-01,2022-12-31,2022,FY,10-K,2023-02-21,0000072971-23-000071,
+WFC,us-gaap,RevenuesNetOfInterestExpense,"Revenues, Net of Interest Expense",USD,74368000000.0,2022-01-01,2022-12-31,2023,FY,10-K,2024-02-20,0000072971-24-000064,
+WFC,us-gaap,RevenuesNetOfInterestExpense,"Revenues, Net of Interest Expense",USD,82597000000.0,2023-01-01,2023-12-31,2023,FY,10-K,2024-02-20,0000072971-24-000064,
+WFC,us-gaap,RevenuesNetOfInterestExpense,"Revenues, Net of Interest Expense",USD,82296000000.0,2024-01-01,2024-12-31,2024,FY,10-K,2025-02-25,0000072971-25-000066,
+WFC,us-gaap,RevenuesNetOfInterestExpense,"Revenues, Net of Interest Expense",USD,83699000000.0,2025-01-01,2025-12-31,2025,FY,10-K,2026-02-24,0000072971-26-000133,CY2025
+WFC,us-gaap,StockholdersEquity,Stockholders' Equity Attributable to Parent,USD,206936000000.0,,2017-12-31,2017,FY,10-K,2018-03-01,0000072971-18-000272,
+WFC,us-gaap,StockholdersEquity,Stockholders' Equity Attributable to Parent,USD,196166000000.0,,2018-12-31,2018,FY,10-K,2019-02-27,0000072971-19-000227,
+WFC,us-gaap,StockholdersEquity,Stockholders' Equity Attributable to Parent,USD,187146000000.0,,2019-12-31,2019,FY,10-K,2020-02-27,0000072971-20-000217,
+WFC,us-gaap,StockholdersEquity,Stockholders' Equity Attributable to Parent,USD,184887000000.0,,2020-12-31,2020,FY,10-K,2021-02-23,0000072971-21-000197,
+WFC,us-gaap,StockholdersEquity,Stockholders' Equity Attributable to Parent,USD,184680000000.0,,2020-12-31,2021,Q2,10-Q,2021-07-28,0000072971-21-000267,
+WFC,us-gaap,StockholdersEquity,Stockholders' Equity Attributable to Parent,USD,187606000000.0,,2021-12-31,2021,FY,10-K,2022-02-22,0000072971-22-000096,
+WFC,us-gaap,StockholdersEquity,Stockholders' Equity Attributable to Parent,USD,179889000000.0,,2022-12-31,2022,FY,10-K,2023-02-21,0000072971-23-000071,
+WFC,us-gaap,StockholdersEquity,Stockholders' Equity Attributable to Parent,USD,180227000000.0,,2022-12-31,2023,Q1,10-Q,2023-05-02,0000072971-23-000102,
+WFC,us-gaap,StockholdersEquity,Stockholders' Equity Attributable to Parent,USD,185735000000.0,,2023-12-31,2023,FY,10-K,2024-02-20,0000072971-24-000064,
+WFC,us-gaap,StockholdersEquity,Stockholders' Equity Attributable to Parent,USD,179120000000.0,,2024-12-31,2024,FY,10-K,2025-02-25,0000072971-25-000066,
+WFC,us-gaap,StockholdersEquity,Stockholders' Equity Attributable to Parent,USD,181117000000.0,,2025-12-31,2025,FY,10-K,2026-02-24,0000072971-26-000133,

@@ -1,30 +1,59 @@
-# First run:
+# Everything in one command:
 #   docker compose up -d --build
-#   docker compose exec ollama ollama pull qwen3:4b-instruct
-#   docker compose run --rm api mrl index      (needs filings parsed into ./data)
-#   docker compose restart api
-# Then open http://localhost:8000
+# Then open http://localhost:8000. The first start downloads a 2.5 GB model and
+# indexes the filings; later starts skip both.
+#
+# It reads the filings parsed into ./data. With none, try the included sample by
+# setting MRL_DATA=./sample first.
 services:
   qdrant:
     image: qdrant/qdrant:v1.21.0
     volumes: ["qdrant:/qdrant/storage"]
+    healthcheck:
+      test: ["CMD", "bash", "-c", ":> /dev/tcp/127.0.0.1/6333"]
+      interval: 3s
+      retries: 20
+    restart: unless-stopped
 
   ollama:
-    image: ollama/ollama:latest
+    image: ollama/ollama:0.40.25
     volumes: ["ollama:/root/.ollama"]
+    healthcheck:
+      test: ["CMD", "ollama", "list"]
+      interval: 3s
+      retries: 20
+    restart: unless-stopped
     # To use an NVIDIA GPU, uncomment:
     # deploy: {resources: {reservations: {devices: [{driver: nvidia, count: 1, capabilities: [gpu]}]}}}
 
-  api:
+  # Runs once: downloads the language model if it isn't there yet.
+  model:
+    image: ollama/ollama:0.40.25
+    depends_on: {ollama: {condition: service_healthy}}
+    environment: {OLLAMA_HOST: "http://ollama:11434", MODEL: "${MRL_LLM_MODEL:-qwen3:4b-instruct}"}
+    entrypoint: ["sh", "-c", "ollama show $$MODEL > /dev/null 2>&1 || ollama pull $$MODEL"]
+
+  # Runs once: fills an empty index from the parsed filings.
+  index:
     build: .
-    depends_on: [qdrant, ollama]
+    image: mrl
+    command: mrl index --if-empty
+    depends_on: {qdrant: {condition: service_healthy}}
+    environment: {QDRANT_URL: "http://qdrant:6333"}
+    volumes: ["${MRL_DATA:-./data}:/app/data"]
+
+  api:
+    image: mrl
+    depends_on:
+      model: {condition: service_completed_successfully}
+      index: {condition: service_completed_successfully}
     environment:
       QDRANT_URL: http://qdrant:6333
       MRL_LLM_URL: http://ollama:11434
       MRL_LLM_MODEL: ${MRL_LLM_MODEL:-qwen3:4b-instruct}
-    volumes: ["./data:/app/data"]
+    volumes: ["${MRL_DATA:-./data}:/app/data"]
     ports: ["127.0.0.1:8000:8000"]
-    restart: unless-stopped  # waits out Qdrant's start-up
+    restart: unless-stopped
 
 volumes:
   qdrant:

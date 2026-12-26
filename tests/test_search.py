@@ -1,5 +1,6 @@
 import json
 from dataclasses import asdict
+from pathlib import Path
 
 import numpy as np
 import pytest
@@ -136,3 +137,18 @@ def test_word_rarity_is_judged_within_the_filing():
     scores = bm25({"bank", "goodwill"}, docs)
     assert scores.argmax() == 2 and scores[2] > 3 * scores[0]
     assert phrase_matches([["revenue", "growth"]], docs).tolist() == [0, 1, 0, 0]
+
+
+def test_index_command_skips_a_filled_index_and_needs_filings(tmp_path, monkeypatch, capsys):
+    from mrl import cli
+    from mrl.config import Settings
+
+    monkeypatch.setattr("mrl.search.embed.Embedder", lambda cache: FakeEmbedder())
+    empty = Settings(_env_file=None, MRL_DATA_DIR=tmp_path / "none")
+    assert cli.build_index(None, empty) == 1 and "mrl download" in capsys.readouterr().err
+    settings = Settings(_env_file=None, MRL_DATA_DIR=tmp_path)
+    (settings.chunks_dir / "BMO").mkdir(parents=True)
+    sample = next((Path(__file__).parents[1] / "sample/processed/chunks/BMO").glob("*.jsonl"))
+    (settings.chunks_dir / "BMO" / sample.name).write_bytes(sample.read_bytes())
+    assert cli.build_index(None, settings, if_empty=True) == 0 and "13 chunks" in capsys.readouterr().out
+    assert cli.build_index(None, settings, if_empty=True) == 0 and "Already indexed" in capsys.readouterr().out
